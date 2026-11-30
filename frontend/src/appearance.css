@@ -212,7 +212,7 @@
   background: var(--ui-surface);
   color: var(--ui-text);
   border-color: var(--ui-line);
-  box-shadow: 0 6px 22px rgb(0 0 0 / 12%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
 }
 
 :root[data-theme='dark']
@@ -252,7 +252,14 @@
 
 :root[data-theme='dark']
   :is(h1, h2, h3, h4, strong, label, legend):not(
-    :where(.cinematic-hero *, .farm-banner *, .auth-visual *, .reference-cta *, .contact-quote *)
+    :where(
+      .cinematic-hero *,
+      .farm-banner *,
+      .auth-visual *,
+      .reference-cta *,
+      .contact-quote *,
+      .about-cta *
+    )
   ) {
   color: var(--ui-text);
 }
@@ -275,7 +282,14 @@
     .footer-bottom,
     .spec-list dt
   ):not(
-    :where(.cinematic-hero *, .farm-banner *, .auth-visual *, .reference-cta *, .contact-quote *)
+    :where(
+      .cinematic-hero *,
+      .farm-banner *,
+      .auth-visual *,
+      .reference-cta *,
+      .contact-quote *,
+      .about-cta *
+    )
   ) {
   color: var(--ui-muted);
 }
@@ -318,11 +332,16 @@
 
 :root[data-theme='dark']
   :is(.btn.secondary, .dashboard-shell .btn.secondary, .tabs button):not(
-    :where(.cinematic-hero *)
+    :where(.cinematic-hero *, .about-cta *)
   ) {
   background: var(--ui-surface);
   color: var(--ui-accent);
   border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] :is(.about-step-icon, .about-stat-icon) {
+  background: rgba(161, 216, 149, 0.14);
+  border-color: rgba(161, 216, 149, 0.28);
 }
 
 :root[data-theme='dark']
@@ -491,6 +510,104 @@
   color: #657084;
 }
 
+:root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+:root[data-theme='dark']
+  :is(.product-card, .category-card, .farmer-card, .reference-prices > a):hover {
+  border-color: var(--ui-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+}
+
+:root[data-theme='dark'] .product-bulk-pill {
+  background: rgba(161, 216, 149, 0.14);
+  color: #b9e6ae;
+  border-color: rgba(161, 216, 149, 0.3);
+}
+
+:root[data-theme='dark'] .bulk-note {
+  background: rgba(161, 216, 149, 0.1);
+  border-color: rgba(161, 216, 149, 0.28);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .bulk-note strong {
+  color: #e8f5e4;
+}
+
+:root[data-theme='dark'] .bulk-note p {
+  color: #c7dbc5;
+}
+
+:root[data-theme='dark'] .reference-cta {
+  background:
+    linear-gradient(
+      105deg,
+      rgba(16, 26, 21, 0.94) 0%,
+      rgba(25, 39, 31, 0.82) 55%,
+      rgba(25, 39, 31, 0.32) 100%
+    ),
+    url('/images/farm-hero.png') center 25% / cover;
+  border: 1px solid var(--ui-line);
+}
+
+:root[data-theme='dark'] .reference-cta h2 {
+  color: #f3f8f1;
+}
+
+:root[data-theme='dark'] .reference-cta p {
+  color: #c7d9c6;
+}
+
+:root[data-theme='dark'] .category-cta {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 26, 21, 0.72),
+      rgba(16, 26, 21, 0.9) 35%,
+      rgba(16, 26, 21, 0.9) 65%,
+      rgba(16, 26, 21, 0.72)
+    ),
+    url('/images/farm-hero.png') center 25% / cover;
+}
+
+:root[data-theme='dark']
+  :is(.farm-banner, .banner-shop, .banner-farmers, .banner-contact, .banner-categories) {
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(14, 24, 19, 0.92) 0%,
+      rgba(20, 34, 26, 0.78) 60%,
+      rgba(20, 34, 26, 0.35) 100%
+    ),
+    url('/images/farm-hero.png');
+  background-position: center 28%;
+  border-bottom: 1px solid var(--ui-line);
+}
+
+:root[data-theme='dark'] .farm-banner :is(h1, h2) {
+  color: #f3f8f1;
+}
+
+:root[data-theme='dark'] .farm-banner :is(p, .banner-promises strong) {
+  color: #e2eee0;
+}
+
+:root[data-theme='dark'] .farm-banner .banner-promises small {
+  color: #b7cbb8;
+}
+
+:root[data-theme='dark'] .farm-banner .banner-promises > div > span {
+  background: rgba(161, 216, 149, 0.16);
+  color: #a1d895;
+  border: 1px solid rgba(161, 216, 149, 0.28);
+}
+
 @media (max-width: 1180px) {
   .desktop-nav {
     gap: 3px;
@@ -518,7 +635,16 @@
     animation: none;
   }
   .desktop-nav a,
-  .mobile-nav a {
+  .mobile-nav a,
+  .farmer-card,
+  .farmer-cover > img,
+  :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
+  }
+  .farmer-card:hover,
+  .farmer-card:hover .farmer-cover > img,
+  :root[data-theme='dark']
+    :is(.product-card, .category-card, .farmer-card, .reference-prices > a):hover {
+    transform: none;
   }
 }

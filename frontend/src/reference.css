@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 11px;
 }
 .announcement .container > .top-locale {
   margin-left: auto;
@@ -78,7 +78,7 @@
   margin-left: 25px;
 }
 .desktop-nav a {
-  font-size: 11px;
+  font-size: 13px;
 }
 .desktop-nav a.active:after {
   bottom: 19px;
@@ -100,7 +100,7 @@
   border: 0;
   background: transparent;
   outline: none;
-  font-size: 10px;
+  font-size: 12px;
   width: 100%;
   min-width: 0;
 }
@@ -118,7 +118,7 @@
 }
 .nav-actions .btn {
   padding: 11px 20px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .count {
   background: #cf151d;
@@ -140,7 +140,7 @@
 }
 .account-trigger strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-align: left;
 }
@@ -148,7 +148,7 @@
   display: block;
   text-align: left;
   text-transform: capitalize;
-  font-size: 9px;
+  font-size: 10px;
   color: #617082;
   margin-top: 4px;
 }
@@ -170,7 +170,7 @@
   gap: 8px;
   width: 100%;
   padding: 10px 5px;
-  font-size: 11px;
+  font-size: 13px;
   background: transparent;
   border: 0;
   text-align: left;
@@ -329,11 +329,11 @@
   line-height: 1.5;
 }
 .reference-section {
-  padding-top: 27px;
-  padding-bottom: 8px;
+  padding-top: 40px;
+  padding-bottom: 16px;
 }
 .reference-section > .section-heading {
-  margin-bottom: 19px;
+  margin-bottom: 24px;
 }
 .reference-section .section-heading h2 {
   font-family: Georgia, serif;
@@ -343,12 +343,12 @@
   letter-spacing: -0.7px;
 }
 .reference-section .section-heading p {
-  font-size: 12px;
+  font-size: 14px;
   margin-top: 6px;
 }
 .reference-section .section-heading > .text-link {
   color: #07532c;
-  font-size: 11px;
+  font-size: 13px;
 }
 .home-category-grid {
   display: grid;
@@ -442,7 +442,56 @@
 }
 .reference-home .product-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
+}
+.reference-home .product-image {
+  height: 145px;
+}
+.reference-home .product-body {
+  padding: 9px 8px 8px;
+}
+.reference-home .product-body h3 {
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 2.7em;
+  margin: 0 0 4px;
+}
+.reference-home .product-farmer {
+  margin: 2px 0 5px;
+}
+.reference-home .product-farmer > img {
+  width: 20px;
+  height: 20px;
+}
+.reference-home .product-body > .product-category {
+  margin: 4px 0;
+  font-size: 10.5px;
+}
+.reference-home .product-body > .rating {
+  margin: 4px 0;
+  font-size: 11px;
+}
+.reference-home .product-body > .price {
+  font-size: 14.5px;
+}
+.reference-home .product-body > .price small {
+  font-size: 11px;
+}
+.reference-home .product-stock {
+  margin: 3px 0 7px;
+  font-size: 10.5px;
+}
+.reference-home .product-bottom {
+  padding-top: 7px;
+  gap: 6px;
+}
+.reference-home .product-bottom > .btn {
+  padding: 7px 8px;
+  font-size: 11px;
+}
+.reference-home .product-view {
+  width: 32px;
+  height: 30px;
 }
 .product-card {
   display: flex;
@@ -593,15 +642,28 @@
   align-items: center;
   color: #08703a;
 }
+.product-bulk-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 4px 0 2px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: #eef6e7;
+  color: #1d6435;
+  border: 1px solid #cce0be;
+}
 .reference-cta {
   margin-top: 28px;
   margin-bottom: 28px;
   border-radius: 8px;
   padding: 25px 35px;
-  min-height: 150px;
+  min-height: 185px;
   background:
     linear-gradient(90deg, #f4f7eacc, #f4f7eadd 55%, #f4f7ea22),
-    url('/images/farm-hero.png') center 45% / cover;
+    url('/images/farm-hero.png') center 25% / cover;
   display: flex;
   align-items: center;
 }
@@ -767,7 +829,7 @@
   padding-top: 16px;
 }
 .categories-page .breadcrumbs {
-  font-size: 9px;
+  font-size: 12px;
   padding-bottom: 13px;
 }
 .category-heading {
@@ -875,7 +937,7 @@
 .reference-footer .footer-grid {
   grid-template-columns: 1.35fr 0.65fr 0.85fr 1.2fr 0.9fr 1.5fr;
   gap: 25px;
-  padding: 24px 0;
+  padding: 36px 0;
 }
 .reference-footer .footer-grid > div {
   border-right: 1px solid #edf0f0;
@@ -896,17 +958,17 @@
   font-size: 7px;
 }
 .reference-footer .footer-grid h4 {
-  font-size: 10px;
-  margin: 0 0 9px;
+  font-size: 13px;
+  margin: 0 0 12px;
 }
 .reference-footer .footer-grid p {
-  font-size: 9px;
+  font-size: 12px;
   margin: 0 0 7px;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 .reference-footer .footer-grid > div > a:not(.brand) {
-  font-size: 9px;
-  margin-bottom: 5px;
+  font-size: 12px;
+  margin-bottom: 8px;
 }
 .footer-subscribe {
   display: flex;
@@ -918,15 +980,15 @@
   border: 1px solid #b9c8ce;
   padding: 9px;
   border-radius: 5px;
-  font-size: 9px;
+  font-size: 12px;
 }
 .footer-subscribe .btn {
   padding: 10px;
-  font-size: 9px;
+  font-size: 12px;
 }
 .reference-footer .footer-bottom {
-  padding: 12px 0;
-  font-size: 8px;
+  padding: 16px 0;
+  font-size: 11px;
   border-color: #e6ebec;
 }
 .reference-footer .footer-badge {
@@ -1013,23 +1075,23 @@
   margin-bottom: 18px;
 }
 .reference-shop .filters > .between h3 {
-  font-size: 11px;
+  font-size: 14px;
   gap: 6px;
 }
 .reference-shop .filters > .between > button {
-  font-size: 9px;
+  font-size: 12px;
 }
 .reference-shop .filters .field {
   margin-bottom: 16px;
   gap: 6px;
 }
 .reference-shop .filters .field > span {
-  font-size: 10px;
+  font-size: 12px;
   color: #203239;
 }
 .reference-shop .filters input,
 .reference-shop .filters select {
-  font-size: 10px;
+  font-size: 12px;
   padding: 8px;
   border-color: #d9e0e5;
 }
@@ -1039,25 +1101,25 @@
   margin: 0 0 15px;
 }
 .filter-options legend {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   color: #1c333a;
   margin-bottom: 6px;
 }
 .reference-shop .filters .checkbox {
-  font-size: 9px;
+  font-size: 12px;
   margin: 6px 0;
   gap: 7px;
   color: #5b697c;
   align-items: center;
 }
 .reference-shop .filters .checkbox input {
-  width: 11px;
-  height: 11px;
+  width: 14px;
+  height: 14px;
   border-radius: 2px;
 }
 .reference-shop .filters .btn {
-  font-size: 10px;
+  font-size: 12px;
   padding: 10px;
   margin-top: 8px;
 }
@@ -1321,6 +1383,13 @@
   border-radius: 7px;
   overflow: hidden;
   box-shadow: 0 2px 5px #24382b09;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.farmer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px #34452c14;
 }
 .farmer-cover {
   height: 145px;
@@ -1334,6 +1403,10 @@
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+  transition: transform 0.5s ease;
+}
+.farmer-card:hover .farmer-cover > img {
+  transform: scale(1.035);
 }
 .farmer-cover > .badge {
   position: absolute;
@@ -1680,10 +1753,10 @@
     gap: 16px;
   }
   .reference-home .product-image {
-    height: 165px;
+    height: 135px;
   }
   .reference-home .product-body h3 {
-    font-size: 13px;
+    font-size: 12.5px;
   }
   .reference-home .product-stock > small {
     display: none;
@@ -1869,7 +1942,7 @@
     gap: 16px;
   }
   .reference-home .product-image {
-    height: 165px;
+    height: 140px;
   }
   .reference-home .product-body h3 {
     font-size: 13px;
@@ -2239,7 +2312,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
   }
-  .reference-home .product-image,
+  .reference-home .product-image {
+    height: 135px;
+  }
   .product-image {
     height: 155px;
   }

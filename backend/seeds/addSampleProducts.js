@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import mongoose from "mongoose";
 import { fileTypeFromBuffer } from "file-type";
 import { loadConfig } from "../config/env.js";
@@ -31,11 +31,18 @@ function addDays(base, days) {
   return new Date(base.getTime() + days * 86400000);
 }
 
-async function fetchVerifiedImage(url) {
+function hashBuffer(buffer) {
+  return createHash("sha256").update(buffer).digest("hex");
+}
+
+async function fetchVerifiedImage(url, headers = {}) {
   if (!url) return null;
   if (imageCache.has(url)) return imageCache.get(url);
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    const response = await fetch(url, {
+      headers,
+      signal: AbortSignal.timeout(12000),
+    });
     if (!response.ok) {
       imageCache.set(url, null);
       return null;
@@ -50,7 +57,7 @@ async function fetchVerifiedImage(url) {
       imageCache.set(url, null);
       return null;
     }
-    const asset = { buffer, mime: type.mime };
+    const asset = { buffer, mime: type.mime, hash: hashBuffer(buffer), url };
     imageCache.set(url, asset);
     return asset;
   } catch {
@@ -59,11 +66,63 @@ async function fetchVerifiedImage(url) {
   }
 }
 
-async function resolveImage(item) {
-  return (
-    (await fetchVerifiedImage(item.imageUrl)) ||
-    (await fetchVerifiedImage(item.fallbackImageUrl))
-  );
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchWikimediaImage(query, usedHashes) {
+  if (!query) return null;
+  const headers = { "User-Agent": "Farm2HomeLK/1.0 (local dev seed)" };
+  const searchUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(
+    `${query} filetype:bitmap`,
+  )}&gsrlimit=12&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=800&format=json`;
+  try {
+    await delay(500);
+    let response;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      response = await fetch(searchUrl, {
+        headers,
+        signal: AbortSignal.timeout(12000),
+      });
+      if (response.status !== 429) break;
+      await delay(2500 * (attempt + 1));
+    }
+    if (!response?.ok) return null;
+    const payload = await response.json();
+    const pages = Object.values(payload?.query?.pages || {}).sort(
+      (a, b) => (a.index || 0) - (b.index || 0),
+    );
+    for (const page of pages) {
+      const info = page?.imageinfo?.[0];
+      if (!info) continue;
+      if (!ALLOWED_MIME_TYPES.has(info.mime) && info.mime !== "image/jpeg") {
+        continue;
+      }
+      if ((info.width || 0) < 300) continue;
+      const candidateUrl = info.thumburl || info.url;
+      await delay(200);
+      const asset = await fetchVerifiedImage(candidateUrl, headers);
+      if (asset && !usedHashes.has(asset.hash)) {
+        return asset;
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function resolveImage(item, usedHashes) {
+  if (item.wikimediaQuery) {
+    const wikiAsset = await fetchWikimediaImage(
+      item.wikimediaQuery,
+      usedHashes,
+    );
+    if (wikiAsset) return wikiAsset;
+  }
+  const primary = await fetchVerifiedImage(item.imageUrl);
+  if (primary && !usedHashes.has(primary.hash)) return primary;
+  const fallback = await fetchVerifiedImage(item.fallbackImageUrl);
+  if (fallback && !usedHashes.has(fallback.hash)) return fallback;
+  return primary || fallback;
 }
 
 async function findActiveFarmers() {
@@ -148,7 +207,10 @@ function buildProductFields(item, profile, today, lowStockThreshold) {
   return validated;
 }
 
-export async function addSampleProducts(config) {
+export async function addSampleProducts(
+  config,
+  { refreshImages = false } = {},
+) {
   if (!["development", "test"].includes(config.NODE_ENV)) {
     throw new Error(
       "Sample product seeding is limited to development and test.",
@@ -164,15 +226,75 @@ export async function addSampleProducts(config) {
 
   let inserted = 0;
   let skipped = 0;
+  let refreshed = 0;
+  const usedHashes = new Set();
 
-  for (const item of sampleProducts) {
-    const exists = await Product.exists({
+  // Process direct imageUrl items before wikimediaQuery items so Unsplash hashes are reserved first.
+  const orderedItems = [
+    ...sampleProducts.filter((item) => !item.wikimediaQuery),
+    ...sampleProducts.filter((item) => item.wikimediaQuery),
+  ];
+
+  for (const item of orderedItems) {
+    const existing = await Product.findOne({
       name: item.name,
       category: item.category,
       isDeleted: false,
     });
-    if (exists) {
-      skipped += 1;
+    if (existing) {
+      if (refreshImages) {
+        const publicId =
+          existing.images?.[0]?.publicId ||
+          `local/farm2home/${existing.farmer}/${randomUUID()}`;
+        const existingAsset = await UploadAsset.findOne({
+          publicId,
+          owner: existing.farmer,
+        })
+          .select("+localData localMime")
+          .lean();
+        const existingHash = existingAsset?.localData
+          ? hashBuffer(Buffer.from(existingAsset.localData.buffer))
+          : null;
+        if (
+          item.wikimediaQuery &&
+          existingHash &&
+          !usedHashes.has(existingHash)
+        ) {
+          usedHashes.add(existingHash);
+          skipped += 1;
+          continue;
+        }
+        const imageData = await resolveImage(item, usedHashes);
+        if (imageData) {
+          usedHashes.add(imageData.hash);
+          const url = localImageUrl(config, publicId);
+          await UploadAsset.updateOne(
+            { publicId, owner: existing.farmer },
+            {
+              $set: {
+                owner: existing.farmer,
+                url,
+                publicId,
+                product: existing._id,
+                kind: "product",
+                cleanupPending: false,
+                uploadPending: false,
+                localData: imageData.buffer,
+                localMime: imageData.mime,
+              },
+            },
+            { upsert: true },
+          );
+          if (!existing.images?.length) {
+            existing.images = [{ url, publicId }];
+            existing.coverImage = { url, publicId };
+            await existing.save();
+          }
+          refreshed += 1;
+        }
+      } else {
+        skipped += 1;
+      }
       continue;
     }
 
@@ -183,7 +305,8 @@ export async function addSampleProducts(config) {
       today,
       config.LOW_STOCK_THRESHOLD,
     );
-    const imageData = await resolveImage(item);
+    const imageData = await resolveImage(item, usedHashes);
+    if (imageData) usedHashes.add(imageData.hash);
     const productId = new mongoose.Types.ObjectId();
     const publicId = `local/farm2home/${user._id}/${randomUUID()}`;
     const url = imageData
@@ -246,6 +369,8 @@ export async function addSampleProducts(config) {
   return {
     inserted,
     skipped,
+    refreshed,
+    uniqueImageHashes: usedHashes.size,
     totalActiveProducts,
     countsByCategory,
   };
@@ -266,7 +391,8 @@ try {
   await Promise.all(
     Object.values(mongoose.models).map((model) => model.init()),
   );
-  const summary = await addSampleProducts(config);
+  const refreshImages = process.argv.includes("--refresh-images");
+  const summary = await addSampleProducts(config, { refreshImages });
   console.log("Sample products summary:", JSON.stringify(summary, null, 2));
 } catch (error) {
   console.error(error.message);

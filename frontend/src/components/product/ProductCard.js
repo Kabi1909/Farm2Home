@@ -56,6 +56,9 @@ export default function ProductCard({ product: p }) {
         </span>
         <RatingStars rating={p.rating} count={p.reviewCount} />
         <PriceDisplay price={p.price} unit={p.unit} />
+        {p.bulkPrice > 0 && p.bulkPrice < p.price && (
+          <span className="product-bulk-pill">Bulk deal available</span>
+        )}
         <span className="product-stock">
           {p.quantity} {p.unit} available <small>· {p.quality}</small>
         </span>
