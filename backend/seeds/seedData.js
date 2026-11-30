@@ -26,24 +26,30 @@ const farms = [
   ["Jaffna Family Farm", "Jaffna"],
 ];
 const produce = [
-  ["Fresh Tomatoes", "Vegetables", 340],
-  ["Carrots", "Vegetables", 280],
-  ["King Bananas", "Fruits", 160],
-  ["White Rice", "Rice & Grains", 220],
-  ["Cinnamon Sticks", "Spices", 1200],
-  ["Fresh Coconuts", "Coconut Products", 120],
-  ["Green Chillies", "Vegetables", 380],
-  ["Red Onions", "Vegetables", 300],
-  ["Potatoes", "Vegetables", 260],
-  ["Brinjal", "Vegetables", 220],
-  ["Green Beans", "Vegetables", 320],
-  ["Cabbage", "Vegetables", 180],
-  ["Pumpkin", "Vegetables", 140],
-  ["Mango", "Fruits", 260],
-  ["Papaya", "Fruits", 180],
-  ["Pineapple", "Fruits", 240],
-  ["Green Gram", "Pulses", 680],
-  ["Black Pepper", "Spices", 1800],
+  ["Fresh Tomatoes", "Vegetables", 340, "kg"],
+  ["Carrots", "Vegetables", 280, "kg"],
+  ["King Bananas", "Fruits", 160, "kg"],
+  ["Karuthakolumban Mango", "Fruits", 380, "kg"],
+  ["White Rice", "Rice & Grains", 220, "kg"],
+  ["Traditional Red Rice", "Rice & Grains", 250, "kg"],
+  ["Cinnamon Sticks", "Spices", 1200, "kg"],
+  ["Black Pepper", "Spices", 1800, "kg"],
+  ["Fresh Coconuts", "Coconut Products", 120, "piece"],
+  ["Virgin Coconut Oil", "Coconut Products", 1250, "piece"],
+  ["Gotukola Leaves", "Leafy Greens", 90, "bundle"],
+  ["Mukunuwenna", "Leafy Greens", 85, "bundle"],
+  ["Green Gram", "Pulses", 680, "kg"],
+  ["Red Cowpea", "Pulses", 640, "kg"],
+  ["Curry Leaves", "Herbs", 70, "bundle"],
+  ["Lemongrass Stalks", "Herbs", 110, "bundle"],
+  ["Heirloom Tomato Seeds", "Seeds", 250, "bag"],
+  ["Chili Seed Pack", "Seeds", 280, "bag"],
+  ["Organic Red Rice", "Organic Products", 310, "kg"],
+  ["Organic Vegetable Box", "Organic Products", 1800, "box"],
+  ["Fresh Cow Milk", "Dairy", 380, "piece"],
+  ["Buffalo Curd", "Dairy", 650, "piece"],
+  ["Wild Bee Honey", "Other Farm Products", 1600, "piece"],
+  ["Pure Kithul Treacle", "Other Farm Products", 1200, "piece"],
 ];
 
 export async function seedData({ NODE_ENV, SEED_PASSWORD }) {
@@ -125,7 +131,7 @@ export async function seedData({ NODE_ENV, SEED_PASSWORD }) {
     today.setUTCHours(0, 0, 0, 0);
     for (let index = 0; index < 40; index += 1) {
       const farmerIndex = Math.floor(index / 4);
-      const [name, category, price] = produce[index % produce.length];
+      const [name, category, price, unit] = produce[index % produce.length];
       const upcoming = index % 4 === 3 && farmerIndex % 2 === 0;
       const date = new Date(today.getTime() + (upcoming ? 7 : -2) * 86400000);
       const [product] = await Product.create(
@@ -140,7 +146,7 @@ export async function seedData({ NODE_ENV, SEED_PASSWORD }) {
             description:
               "Fictional demo listing. Fresh produce from a local family farm.",
             quantity: 200,
-            unit: category === "Coconut Products" ? "piece" : "kg",
+            unit,
             quality: "Grade A",
             farmingMethod: "Organic",
             district: farms[farmerIndex][1],
