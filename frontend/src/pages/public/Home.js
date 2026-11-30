@@ -20,11 +20,40 @@ import { Img, SectionHeading, RatingStars } from '../../components/common/UI';
 import { ProductGrid, CategoryCard } from '../../components/product/ProductCard';
 import FarmerCard from '../../components/farmer/FarmerCard';
 
+function pickDiverse(list, count) {
+  const result = [];
+  const seenCategories = new Set();
+  const pickedIds = new Set();
+  for (const item of list) {
+    if (result.length >= count) break;
+    if (!seenCategories.has(item.category)) {
+      seenCategories.add(item.category);
+      pickedIds.add(item.id);
+      result.push(item);
+    }
+  }
+  if (result.length < count) {
+    for (const item of list) {
+      if (result.length >= count) break;
+      if (!pickedIds.has(item.id)) {
+        pickedIds.add(item.id);
+        result.push(item);
+      }
+    }
+  }
+  return result;
+}
+
 export default function Home() {
   const { products, farmers, reviews, prices } = useMarket();
   const visible = products.filter((p) => p.enabled && !p.draft);
-  const fresh = visible.slice(0, 6);
-  const featured = visible.slice(6, 12);
+  const fresh = pickDiverse(visible, 8);
+  const freshIds = new Set(fresh.map((p) => p.id));
+  const remaining = visible.filter((p) => !freshIds.has(p.id));
+  const ranked = [...remaining].sort(
+    (a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.rating || 0) - (a.rating || 0),
+  );
+  const featured = pickDiverse(ranked.length >= 4 ? ranked : visible, 4);
   return (
     <main className="reference-home">
       <HomeHero />
@@ -56,15 +85,13 @@ export default function Home() {
           label="View All Categories"
         />
         <div className="home-category-grid">
-          {categories
-            .filter((c) => c !== 'Seeds')
-            .map((name) => (
-              <CategoryCard
-                key={name}
-                name={name}
-                count={visible.filter((p) => p.category === name).length}
-              />
-            ))}
+          {categories.map((name) => (
+            <CategoryCard
+              key={name}
+              name={name}
+              count={visible.filter((p) => p.category === name).length}
+            />
+          ))}
         </div>
       </section>
       <section className="container reference-section">
