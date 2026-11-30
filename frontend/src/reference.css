@@ -641,6 +641,7 @@
 .reference-prices strong {
   display: block;
   font-size: 12px;
+  text-transform: capitalize;
 }
 .reference-prices b {
   display: block;

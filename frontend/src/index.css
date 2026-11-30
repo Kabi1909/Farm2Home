@@ -1004,6 +1004,10 @@ textarea:focus-visible {
   gap: 70px;
   text-align: center;
 }
+.how-grid > div {
+  padding: 28px 22px;
+  border-radius: 12px;
+}
 .how-grid h3 {
   font-size: 15px;
   margin-bottom: 9px;
@@ -1122,7 +1126,7 @@ textarea:focus-visible {
 }
 .testimonial-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
 .testimonial-grid article {

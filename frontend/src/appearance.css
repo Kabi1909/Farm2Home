@@ -204,7 +204,7 @@
     .view-buttons button,
     .image-uploader,
     .upload-zone,
-    .reference-prices,
+    .reference-prices > a,
     .season-popular,
     .testimonial-grid > article,
     .how-grid > div
@@ -278,6 +278,10 @@
     :where(.cinematic-hero *, .farm-banner *, .auth-visual *, .reference-cta *, .contact-quote *)
   ) {
   color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .testimonial-grid blockquote {
+  color: var(--ui-text);
 }
 
 :root[data-theme='dark']
