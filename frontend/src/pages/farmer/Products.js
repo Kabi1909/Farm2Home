@@ -246,6 +246,8 @@ export default function Products() {
         <ConfirmDialog
           title={'Delete ' + remove.name + '?'}
           description="This removes the listing from the marketplace. Existing order records will be kept."
+          tone="danger"
+          confirmLabel="Delete"
           onConfirm={async () => {
             try {
               await removeProduct(remove.id);

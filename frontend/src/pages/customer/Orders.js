@@ -60,6 +60,8 @@ export function OrderActions({ order }) {
         <ConfirmDialog
           title={confirm === 'Cancelled' ? 'Cancel this order?' : 'Update order status?'}
           description={`${order.displayName} will be marked ${confirm.toLowerCase()}.${confirm === 'Cancelled' ? ' Reserved stock will be restored.' : ''}`}
+          tone={confirm === 'Cancelled' ? 'danger' : 'default'}
+          confirmLabel={confirm === 'Cancelled' ? 'Cancel order' : 'Confirm'}
           onConfirm={async () => {
             try {
               await changeStatus(order.id, confirm);

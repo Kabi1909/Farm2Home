@@ -134,7 +134,9 @@
     .pagination button,
     .view-buttons button,
     .product-view,
-    .management-more-btn
+    .management-more-btn,
+    .filter-chips button,
+    .role-picker button
   ):active:not(:disabled) {
   transform: translateY(1px) scale(0.985);
 }
@@ -339,7 +341,9 @@
 }
 
 :root[data-theme='dark']
-  :is(.btn, .dashboard-shell .btn):not(:where(.cinematic-hero *, .btn.secondary, .btn.light)) {
+  :is(.btn, .dashboard-shell .btn):not(
+    :where(.cinematic-hero *, .btn.secondary, .btn.light, .btn.danger)
+  ) {
   background: linear-gradient(135deg, #3e8c51, #2e6f3d);
   border-color: #5ea06d;
   color: #fff;
@@ -350,7 +354,7 @@
 
 :root[data-theme='dark']
   :is(.btn, .dashboard-shell .btn):hover:not(:disabled):not(
-    :where(.cinematic-hero *, .btn.secondary, .btn.light)
+    :where(.cinematic-hero *, .btn.secondary, .btn.light, .btn.danger)
   ) {
   background: linear-gradient(135deg, #479c5c, #347d45);
   border-color: #77b985;
@@ -358,6 +362,25 @@
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 20%),
     0 7px 18px rgb(0 0 0 / 34%);
+}
+
+:root[data-theme='dark'] :is(.btn.danger, .dashboard-shell .btn.danger) {
+  background: linear-gradient(135deg, #b8443d, #942f2a);
+  border-color: #d0655e;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 4px 14px rgb(0 0 0 / 30%);
+}
+
+:root[data-theme='dark'] :is(.btn.danger, .dashboard-shell .btn.danger):hover:not(:disabled) {
+  background: linear-gradient(135deg, #c74e47, #a33731);
+  border-color: #e07d76;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 20%),
+    0 7px 18px rgb(0 0 0 / 36%);
 }
 
 :root[data-theme='dark']
@@ -425,12 +448,30 @@
   color: #c3edb7;
 }
 
+:root[data-theme='dark'] .filter-chips button:hover:not(:disabled) {
+  background: #472521;
+  border-color: #8e453e;
+  color: #ffd4c9;
+}
+
+:root[data-theme='dark'] .filter-chips button:hover:not(:disabled) svg {
+  color: #ff8e7a;
+}
+
+:root[data-theme='dark'] .pagination button:hover:not(:disabled):not(.active),
+:root[data-theme='dark'] .tabs button:hover:not(.active):not(:disabled),
+:root[data-theme='dark'] .role-picker button:hover:not(.selected):not(:disabled) {
+  background: var(--ui-raised);
+  border-color: var(--ui-accent);
+  color: #dff5d7;
+}
+
 :root[data-theme='dark'] .badge.amber {
   background: #514022;
   color: #ffe0a1;
 }
 
-:root[data-theme='dark'] :is(.error-text, .danger) {
+:root[data-theme='dark'] :is(.error-text, .danger:not(.btn)) {
   color: #ffb5a3;
 }
 
@@ -897,6 +938,9 @@
   .management-more-btn,
   .text-link,
   .quantity button,
+  .filter-chips button,
+  .filter-chips button svg,
+  .role-picker button,
   :is(.btn, .text-link) svg,
   .category-card,
   .category-photo > img,
@@ -929,8 +973,11 @@
     .view-buttons button,
     .product-view,
     .management-more-btn,
-    .text-link
+    .text-link,
+    .filter-chips button,
+    .role-picker button
   ):active,
+  .filter-chips button:hover svg,
   :is(.btn, .text-link):hover svg,
   .category-card:hover,
   .category-card:hover .category-photo > img,

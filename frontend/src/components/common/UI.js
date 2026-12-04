@@ -215,7 +215,14 @@ export function Modal({ title, children, onClose, className }) {
     </dialog>
   );
 }
-export function ConfirmDialog({ title = 'Are you sure?', description, onConfirm, onClose }) {
+export function ConfirmDialog({
+  title = 'Are you sure?',
+  description,
+  onConfirm,
+  onClose,
+  tone = 'default',
+  confirmLabel = 'Confirm',
+}) {
   return (
     <Modal title={title} onClose={onClose}>
       <p>{description}</p>
@@ -224,13 +231,13 @@ export function ConfirmDialog({ title = 'Are you sure?', description, onConfirm,
           Keep as is
         </button>
         <button
-          className="btn"
+          className={'btn' + (tone === 'danger' ? ' danger' : '')}
           onClick={() => {
             onConfirm();
             onClose();
           }}
         >
-          Confirm
+          {confirmLabel}
         </button>
       </div>
     </Modal>
