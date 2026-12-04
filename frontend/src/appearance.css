@@ -587,8 +587,24 @@
 }
 
 :root[data-theme='dark']
-  :is(.recent-orders > a, .dashboard-identity, .spec-list > div, .cart-item, .checkout-line) {
+  :is(
+    .recent-orders > a,
+    .harvest-watch,
+    .dashboard-identity,
+    .spec-list > div,
+    .cart-item,
+    .checkout-line
+  ) {
   border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .dashboard-shell .ops-empty {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .dashboard-shell .harvest-watch-item a:hover {
+  color: var(--ui-accent);
 }
 
 /* Recharts SVG labels inherit a readable tone; geographic tiles retain their colours. */

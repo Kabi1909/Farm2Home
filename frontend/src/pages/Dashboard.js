@@ -66,6 +66,13 @@ export default function Dashboard() {
   const pendingCount = own.filter((o) => o.status === 'Pending').length;
   const lowStockCount = listings.filter((p) => p.quantity > 0 && p.quantity < 5).length;
   const upcomingCount = listings.filter((p) => p.availability === 'Upcoming Harvest').length;
+  const activeListings = listings.filter((p) => p.enabled && !p.draft);
+  const readyNowCount = activeListings.filter(
+    (p) => (p.availability === 'Available' || p.availability === 'Low Stock') && p.quantity > 0,
+  ).length;
+  const harvestWatchItems = listings.filter(
+    (p) => p.quantity < 5 || p.availability === 'Upcoming Harvest',
+  );
   const farmerReviews = reviews.filter((r) => r.farmerId === user.id);
   const ratingValue =
     Number(user.rating) ||
@@ -84,22 +91,52 @@ export default function Dashboard() {
     ? [
         [
           'Active products',
-          listings.filter((p) => p.enabled && !p.draft).length,
+          activeListings.length,
           Sprout,
           'green',
           '/farmer/products',
+          `${readyNowCount} ready now`,
         ],
-        ['Upcoming harvests', upcomingCount, Calendar, 'amber', '/farmer/products'],
-        ['Pending orders', pendingCount, Package, 'amber', '/farmer/orders'],
-        ['Completed orders', completed.length, ShoppingBag, 'green', '/farmer/orders'],
+        [
+          'Upcoming harvests',
+          upcomingCount,
+          Calendar,
+          'amber',
+          '/farmer/products',
+          upcomingCount > 0 ? 'Open for pre-order' : 'None scheduled',
+        ],
+        [
+          'Pending orders',
+          pendingCount,
+          Package,
+          'amber',
+          '/farmer/orders',
+          pendingCount > 0 ? 'Needs confirmation' : 'All caught up',
+        ],
+        [
+          'Completed orders',
+          completed.length,
+          ShoppingBag,
+          'green',
+          '/farmer/orders',
+          completed.length > 0 ? `${own.length} total orders` : 'No completed yet',
+        ],
         [
           'Revenue',
           money(completed.reduce((s, o) => s + o.subtotal, 0)),
           TrendingUp,
           'green',
           '/farmer/analytics',
+          `From ${completed.length} completed ${completed.length === 1 ? 'order' : 'orders'}`,
         ],
-        ['Low stock', lowStockCount, AlertTriangle, 'terracotta', '/farmer/products'],
+        [
+          'Low stock',
+          lowStockCount,
+          AlertTriangle,
+          'terracotta',
+          '/farmer/products',
+          lowStockCount > 0 ? 'Under 5 units left' : 'Stock levels healthy',
+        ],
       ]
     : [
         [
@@ -242,77 +279,101 @@ export default function Dashboard() {
         </div>
       )}
       <div className={'stats-grid ' + (farmer ? 'six' : '')}>
-        {stats.map(([label, value, Icon, tone, to]) => (
-          <StatCard key={label} label={label} value={value} Icon={Icon} tone={tone} to={to} />
+        {stats.map(([label, value, Icon, tone, to, note]) => (
+          <StatCard
+            key={label}
+            label={label}
+            value={value}
+            Icon={Icon}
+            tone={tone}
+            to={to}
+            note={note}
+          />
         ))}
       </div>
-      {farmer && (
-        <div className="chart-grid">
-          <section className="panel">
-            <h2>Monthly revenue</h2>
-            <p>Completed orders · excluding delivery</p>
-            <RevenueChart orders={completed} />
-          </section>
-          <section className="panel">
-            <h2>Sales by category</h2>
-            <CategoryChart products={products} orders={completed} />
-          </section>
-        </div>
-      )}
-      <section className="section compact">
-        <SectionHeading
-          title="Recent orders"
-          to={'/' + user.role + '/orders'}
-          label="View orders"
-        />
-        {own.length ? (
-          <div className="panel recent-orders">
-            {own.slice(0, 4).map((o) => (
-              <Link key={o.id} to={'/' + user.role + '/orders/' + o.id}>
-                <Img src={o.items[0]?.image} alt={o.items[0]?.name} />
-                <div>
-                  <strong>{o.displayName}</strong>
-                  <small>{o.items.map((i) => i.name).join(', ')}</small>
-                </div>
-                <StockBadge status={o.status} />
-                <strong>{money(o.total)}</strong>
-                <ArrowUpRight size={17} />
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <EmptyState
-            title="A fresh start."
-            description={
-              farmer
-                ? 'New customer orders will appear here.'
-                : 'Your first farm-fresh order is waiting to happen.'
-            }
-          />
-        )}
-      </section>
       {farmer ? (
         <>
-          <div className="chart-grid">
-            <section className="panel">
-              <h2>Best-selling products</h2>
-              <ProductSalesChart orders={completed} />
+          <div className="operations-grid">
+            <section className="panel ops-panel">
+              <div className="ops-panel-head">
+                <h2>Recent orders</h2>
+                <Link className="text-link" to="/farmer/orders">
+                  View orders
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+              {own.length ? (
+                <div className="recent-orders ops-recent-orders">
+                  {own.slice(0, 4).map((o) => (
+                    <Link key={o.id} to={'/farmer/orders/' + o.id}>
+                      <Img src={o.items[0]?.image} alt={o.items[0]?.name} />
+                      <div>
+                        <strong>{o.displayName}</strong>
+                        <small>{o.items.map((i) => i.name).join(', ')}</small>
+                      </div>
+                      <StockBadge status={o.status} />
+                      <strong>{money(o.total)}</strong>
+                      <ArrowUpRight size={17} />
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="ops-empty">
+                  <strong>A fresh start.</strong>
+                  <p>New customer orders will appear here.</p>
+                </div>
+              )}
             </section>
-            <section className="panel">
-              <h2>Harvest watch</h2>
-              {listings
-                .filter((p) => p.quantity < 5 || p.availability === 'Upcoming Harvest')
-                .map((p) => (
+            <section className="panel ops-panel">
+              <div className="ops-panel-head">
+                <h2>Harvest watch</h2>
+                <Link className="text-link" to="/farmer/products">
+                  Manage stock
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+              {harvestWatchItems.length ? (
+                harvestWatchItems.map((p) => (
                   <div key={p.id} className="between harvest-watch">
-                    <Link to={'/farmer/products/' + p.id + '/edit'}>{p.name}</Link>
+                    <div className="harvest-watch-item">
+                      <Link to={'/farmer/products/' + p.id + '/edit'}>{p.name}</Link>
+                      <small>
+                        {p.quantity === 0
+                          ? 'Out of stock'
+                          : p.quantity < 5
+                            ? `${p.quantity} ${p.unit || 'units'} left`
+                            : p.availableDate
+                              ? `Available ${p.availableDate}`
+                              : 'Scheduled harvest'}
+                      </small>
+                    </div>
                     <StockBadge status={p.availability} />
                   </div>
-                ))}
-              {!listings.some((p) => p.quantity < 5 || p.availability === 'Upcoming Harvest') && (
-                <p>Your stock is looking good.</p>
+                ))
+              ) : (
+                <div className="ops-empty">
+                  <strong>Your stock is looking good.</strong>
+                  <p>No low-stock items or upcoming harvests need attention.</p>
+                </div>
               )}
             </section>
           </div>
+          <SectionHeading title="Farm analytics" to="/farmer/analytics" label="Full analytics" />
+          <div className="chart-grid">
+            <section className="panel">
+              <h2>Monthly revenue</h2>
+              <p>Completed orders · excluding delivery</p>
+              <RevenueChart orders={completed} />
+            </section>
+            <section className="panel">
+              <h2>Sales by category</h2>
+              <CategoryChart products={products} orders={completed} />
+            </section>
+          </div>
+          <section className="panel analytics-wide-panel">
+            <h2>Best-selling products</h2>
+            <ProductSalesChart orders={completed} />
+          </section>
           <PriceTrendChart />
           <SectionHeading title="Recent reviews" to="/farmer/reviews" />
           <div className="review-grid">
@@ -330,6 +391,30 @@ export default function Dashboard() {
         </>
       ) : (
         <>
+          <section className="section compact">
+            <SectionHeading title="Recent orders" to="/customer/orders" label="View orders" />
+            {own.length ? (
+              <div className="panel recent-orders">
+                {own.slice(0, 4).map((o) => (
+                  <Link key={o.id} to={'/customer/orders/' + o.id}>
+                    <Img src={o.items[0]?.image} alt={o.items[0]?.name} />
+                    <div>
+                      <strong>{o.displayName}</strong>
+                      <small>{o.items.map((i) => i.name).join(', ')}</small>
+                    </div>
+                    <StockBadge status={o.status} />
+                    <strong>{money(o.total)}</strong>
+                    <ArrowUpRight size={17} />
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="A fresh start."
+                description="Your first farm-fresh order is waiting to happen."
+              />
+            )}
+          </section>
           <section className="section compact">
             <SectionHeading title="Picked for your table" to="/products" />
             <ProductGrid products={available.slice(0, 4)} />

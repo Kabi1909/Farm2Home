@@ -539,6 +539,15 @@ a.farm-hero-pill:active {
   overflow-wrap: anywhere;
 }
 
+.dashboard-shell .stat-card > small {
+  display: block;
+  margin-top: 8px;
+  padding-right: 22px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--dashboard-muted);
+}
+
 .dashboard-shell .panel h2 {
   font-size: 19px;
   color: #214e2c;
@@ -594,6 +603,116 @@ a.farm-hero-pill:active {
 .dashboard-shell .recent-orders small {
   font-size: 11px;
   color: var(--dashboard-muted);
+}
+
+.dashboard-shell .operations-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+  align-items: stretch;
+}
+
+.dashboard-shell .ops-panel {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.dashboard-shell .ops-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dashboard-shell .ops-panel-head h2 {
+  margin-bottom: 0;
+}
+
+.dashboard-shell .ops-recent-orders {
+  padding: 0;
+}
+
+.dashboard-shell .ops-recent-orders > a {
+  padding-inline: 8px;
+  margin-inline: -8px;
+}
+
+.dashboard-shell .ops-empty {
+  margin-top: 4px;
+  padding: 24px 16px;
+  border-radius: 12px;
+  border: 1px dashed #d3dfd0;
+  background: #f8faf5;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dashboard-shell .ops-empty strong {
+  font-size: 14px;
+  color: var(--dashboard-ink);
+}
+
+.dashboard-shell .ops-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-shell .harvest-watch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #e8eee4;
+  font-size: 13px;
+}
+
+.dashboard-shell .harvest-watch:first-of-type {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.dashboard-shell .harvest-watch-item {
+  min-width: 0;
+}
+
+.dashboard-shell .harvest-watch-item a {
+  display: block;
+  font-weight: 600;
+  color: var(--dashboard-ink);
+  transition: color 150ms ease;
+}
+
+.dashboard-shell .harvest-watch-item a:hover {
+  color: #2f6b3b;
+}
+
+.dashboard-shell .harvest-watch-item small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-shell .chart-grid {
+  margin-bottom: 22px;
+}
+
+.dashboard-shell .chart-grid > .panel {
+  margin-bottom: 0;
+}
+
+.dashboard-shell .analytics-wide-panel {
+  margin-bottom: 22px;
 }
 
 .dashboard-shell .notice {
@@ -819,6 +938,12 @@ a.farm-hero-pill:active {
   .dashboard-shell .page-heading {
     align-items: start;
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-shell .operations-grid {
+    grid-template-columns: 1fr;
   }
 }
 
