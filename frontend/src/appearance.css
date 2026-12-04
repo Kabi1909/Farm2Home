@@ -631,6 +631,32 @@
 
 :root[data-theme='dark'] .product-view:hover {
   background: var(--ui-raised);
+  border-color: var(--ui-accent);
+  color: #dff5d7;
+}
+
+:root[data-theme='dark'] .icon-btn:hover:not(:disabled) {
+  background: var(--ui-raised);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .icon-btn.bordered {
+  background: var(--ui-surface);
+  border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .icon-btn.bordered:hover:not(:disabled) {
+  border-color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .quantity button {
+  color: var(--ui-accent);
+  border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .quantity button:hover:not(:disabled) {
+  background: var(--ui-raised);
+  color: #dff5d7;
 }
 
 :root[data-theme='dark'] .category-symbol {
@@ -870,6 +896,7 @@
   .product-view,
   .management-more-btn,
   .text-link,
+  .quantity button,
   :is(.btn, .text-link) svg,
   .category-card,
   .category-photo > img,
