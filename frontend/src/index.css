@@ -135,38 +135,68 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: var(--green);
+  gap: 8px;
+  background: linear-gradient(135deg, #2f7a41, #215b30);
   color: #fff;
-  border: 1px solid var(--green);
-  border-radius: 6px;
-  padding: 14px 22px;
-  font-size: 12px;
+  border: 1px solid #246434;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 4px 14px rgb(9 107 54 / 22%);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.16s ease;
 }
-.btn:hover {
-  background: var(--forest);
-  box-shadow: 0 4px 12px #214e2c15;
+.btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #276c37, #194b26);
+  border-color: #1b5029;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    0 7px 18px rgb(9 107 54 / 28%);
+}
+.btn:disabled {
+  box-shadow: none;
+  transform: none;
 }
 .btn.secondary {
   background: white;
   color: var(--forest);
-  border-color: #d0dacb;
+  border-color: #c8d6c4;
+  box-shadow: 0 1px 2px rgb(16 44 50 / 5%);
 }
-.btn.secondary:hover {
-  background: #f0f5ec;
+.btn.secondary:hover:not(:disabled) {
+  background: #f0f6ec;
+  border-color: #8eb391;
+  color: var(--forest);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgb(33 78 44 / 10%);
 }
 .btn.small {
-  font-size: 11px;
-  padding: 10px 14px;
-  gap: 8px;
+  font-size: 12px;
+  padding: 9px 14px;
+  gap: 6px;
 }
 .btn.light {
   background: white;
   color: var(--forest);
-  border-color: white;
+  border-color: rgb(255 255 255 / 85%);
+  box-shadow: 0 4px 14px rgb(12 36 22 / 18%);
+}
+.btn.light:hover:not(:disabled) {
+  background: #eef5ea;
+  border-color: #dce9d6;
+  color: #143f26;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 20px rgb(12 36 22 / 24%);
 }
 .full {
   width: 100%;

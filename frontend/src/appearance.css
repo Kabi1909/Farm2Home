@@ -126,6 +126,19 @@
   outline-offset: 3px;
 }
 
+:is(
+    .btn,
+    .icon-btn,
+    .wish-btn,
+    .tabs button,
+    .pagination button,
+    .view-buttons button,
+    .product-view,
+    .management-more-btn
+  ):active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
 /* A quick, subtle 2D entrance. Nothing waits for animation to become usable. */
 .page-element-enter {
   animation: page-element-arrive 340ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms) both;
@@ -320,15 +333,26 @@
   background: transparent;
 }
 
-:root[data-theme='dark'] :is(.btn, .dashboard-shell .btn):not(:where(.cinematic-hero *)) {
-  background: #377d48;
-  border-color: #67a574;
+:root[data-theme='dark']
+  :is(.btn, .dashboard-shell .btn):not(:where(.cinematic-hero *, .btn.secondary, .btn.light)) {
+  background: linear-gradient(135deg, #3e8c51, #2e6f3d);
+  border-color: #5ea06d;
   color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 4px 14px rgb(0 0 0 / 28%);
 }
 
 :root[data-theme='dark']
-  :is(.btn, .dashboard-shell .btn):hover:not(:disabled):not(:where(.cinematic-hero *)) {
-  background: #2f6b3b;
+  :is(.btn, .dashboard-shell .btn):hover:not(:disabled):not(
+    :where(.cinematic-hero *, .btn.secondary, .btn.light)
+  ) {
+  background: linear-gradient(135deg, #479c5c, #347d45);
+  border-color: #77b985;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 20%),
+    0 7px 18px rgb(0 0 0 / 34%);
 }
 
 :root[data-theme='dark']
@@ -338,6 +362,27 @@
   background: var(--ui-surface);
   color: var(--ui-accent);
   border-color: var(--ui-line);
+  box-shadow: none;
+}
+
+:root[data-theme='dark']
+  :is(.btn.secondary, .dashboard-shell .btn.secondary):hover:not(:disabled):not(
+    :where(.cinematic-hero *, .about-cta *)
+  ) {
+  background: var(--ui-raised);
+  border-color: var(--ui-accent);
+  color: #dff5d7;
+}
+
+:root[data-theme='dark'] .btn.light {
+  background: #f5faf2;
+  color: #143f26;
+  border-color: rgb(255 255 255 / 85%);
+}
+
+:root[data-theme='dark'] .btn.light:hover:not(:disabled) {
+  background: #e6f2e1;
+  color: #0f321e;
 }
 
 :root[data-theme='dark'] :is(.about-step-icon, .about-stat-icon) {
@@ -811,6 +856,14 @@
   }
   .desktop-nav a,
   .mobile-nav a,
+  .btn,
+  .icon-btn,
+  .wish-btn,
+  .tabs button,
+  .pagination button,
+  .view-buttons button,
+  .product-view,
+  .management-more-btn,
   .category-card,
   .category-photo > img,
   .category-arrow,
@@ -823,6 +876,26 @@
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }
+  :is(
+    .btn,
+    .icon-btn,
+    .wish-btn,
+    .tabs button,
+    .pagination button,
+    .view-buttons button,
+    .product-view,
+    .management-more-btn
+  ):hover,
+  :is(
+    .btn,
+    .icon-btn,
+    .wish-btn,
+    .tabs button,
+    .pagination button,
+    .view-buttons button,
+    .product-view,
+    .management-more-btn
+  ):active,
   .category-card:hover,
   .category-card:hover .category-photo > img,
   .category-card:hover .category-arrow,
