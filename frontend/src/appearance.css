@@ -126,9 +126,9 @@
   outline-offset: 3px;
 }
 
-/* A single, slow 2D entrance. Nothing waits for animation to become usable. */
+/* A quick, subtle 2D entrance. Nothing waits for animation to become usable. */
 .page-element-enter {
-  animation: page-element-arrive 780ms cubic-bezier(0.2, 0.7, 0.3, 1) var(--card-delay, 0ms) both;
+  animation: page-element-arrive 340ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms) both;
 }
 
 .page-element-enter:focus-within {
@@ -137,8 +137,8 @@
 
 @keyframes page-element-arrive {
   from {
-    opacity: 0.3;
-    translate: 0 18px;
+    opacity: 0.45;
+    translate: 0 10px;
   }
   to {
     opacity: 1;
@@ -679,6 +679,32 @@
   color: var(--ui-accent);
 }
 
+:root[data-theme='dark'] :is(.price-thumb-icon, .price-card-action) {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .reference-prices > a:hover .price-card-action {
+  background: #377d48;
+  color: #fff;
+}
+
+:root[data-theme='dark'] :is(.how-step-num, .reference-home .step-icon) {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .reference-home .how-grid > div:hover {
+  border-color: var(--ui-accent);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+}
+
+:root[data-theme='dark'] .reference-home .how-grid > div:hover .step-icon {
+  background: #2d4635;
+}
+
 :root[data-theme='dark'] .bulk-note {
   background: rgba(161, 216, 149, 0.1);
   border-color: rgba(161, 216, 149, 0.28);
@@ -790,6 +816,10 @@
   .category-arrow,
   .farmer-card,
   .farmer-cover > img,
+  .reference-prices > a,
+  .price-card-action,
+  .reference-home .how-grid > div,
+  .reference-home .step-icon,
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }
@@ -798,6 +828,10 @@
   .category-card:hover .category-arrow,
   .farmer-card:hover,
   .farmer-card:hover .farmer-cover > img,
+  .reference-prices > a:hover,
+  .reference-prices > a:hover .price-card-action,
+  .reference-home .how-grid > div:hover,
+  .reference-home .how-grid > div:hover .step-icon,
   :root[data-theme='dark']
     :is(.product-card, .category-card, .farmer-card, .reference-prices > a):hover {
     transform: none;

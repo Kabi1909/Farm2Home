@@ -48,7 +48,7 @@ export default function useCardEntrance(rootRef, route) {
           observer.unobserve(target);
           pending.delete(target);
           if (!root.contains(target) || target.contains(document.activeElement)) return;
-          target.style.setProperty('--card-delay', `${Math.min(stagger++, 4) * 80}ms`);
+          target.style.setProperty('--card-delay', `${Math.min(stagger++, 4) * 45}ms`);
           target.classList.add('page-element-enter');
         });
       },
@@ -63,7 +63,7 @@ export default function useCardEntrance(rootRef, route) {
         }
       });
       root.querySelectorAll(cards).forEach((card) => {
-        if (seen.has(card) || card.closest('.cinematic-hero')) return;
+        if (seen.has(card) || card.closest('.cinematic-hero, .shop-results')) return;
         seen.add(card);
         pending.add(card);
         observer.observe(card);
@@ -77,12 +77,17 @@ export default function useCardEntrance(rootRef, route) {
     }
 
     const changes = new MutationObserver((records) => {
-      // Chart text and SVG updates do not need another full card scan.
-      const cardsChanged = records.some((record) =>
-        [...record.addedNodes, ...record.removedNodes].some(
-          (node) => node.nodeType === 1 && (node.matches(cards) || node.querySelector(cards)),
-        ),
-      );
+      // Chart text, SVG updates, and Shop filter/pagination updates do not need a card rescan.
+      const cardsChanged = records.some((record) => {
+        if (record.target instanceof Element && record.target.closest('.shop-results'))
+          return false;
+        return [...record.addedNodes, ...record.removedNodes].some(
+          (node) =>
+            node.nodeType === 1 &&
+            !node.closest('.shop-results') &&
+            (node.matches(cards) || node.querySelector(cards)),
+        );
+      });
       if (cardsChanged) discover();
     });
     discover();

@@ -825,44 +825,159 @@
   font-size: 11px;
   padding: 11px 20px;
 }
+.reference-home .how-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.reference-home .how-grid > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 28px 22px 26px;
+  background: white;
+  border: 1px solid #e2e7e6;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #11282e08;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.reference-home .how-grid > div:hover {
+  transform: translateY(-3px);
+  border-color: #b8d3bf;
+  box-shadow: 0 10px 24px #11282e12;
+}
+.how-step-num {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #2f6b3b;
+  background: #edf5ea;
+  border: 1px solid #d7e7d3;
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+.reference-home .step-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  border: 1px solid #d7e7d3;
+  background: #edf5ea;
+  color: #1d6435;
+  margin: 0 auto 18px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+.reference-home .how-grid > div:hover .step-icon {
+  transform: scale(1.05);
+  background: #e1f0dc;
+}
+.reference-home .how-grid h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  color: #113d2a;
+  margin: 0 0 8px;
+}
+.reference-home .how-grid p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5b6978;
+  max-width: 260px;
+  margin: 0 auto;
+}
 .reference-prices {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 .reference-prices > a {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 17px;
+  padding: 14px 16px;
+  background: white;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.reference-prices > a:hover {
+  transform: translateY(-2px);
+  border-color: #b8d3bf;
+  box-shadow: 0 8px 20px #11282e10;
 }
 .reference-prices img {
   width: 42px;
   height: 42px;
   border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.price-thumb-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf5ea;
+  color: #1d6435;
+  border: 1px solid #d7e7d3;
+}
+.price-card-copy {
+  min-width: 0;
+  flex: 1;
 }
 .reference-prices strong {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .reference-prices b {
   display: block;
-  font-size: 11px;
-  margin-top: 6px;
+  font-size: 12.5px;
+  margin-top: 4px;
   color: var(--green);
 }
 .reference-prices small {
   display: block;
-  font-size: 8px;
-  margin-top: 5px;
-  color: #778376;
+  font-size: 10.5px;
+  margin-top: 4px;
+  color: #677669;
 }
-.reference-prices svg {
+.price-card-action {
   margin-left: auto;
-  width: 40px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #edf5ea;
+  color: #1d6435;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.reference-prices > a:hover .price-card-action {
+  transform: translateX(2px);
+  background: #077039;
+  color: white;
 }
 .reference-home .testimonial-grid article {
   padding: 20px;
@@ -2158,14 +2273,16 @@
     width: 30px;
   }
   .reference-prices {
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   .reference-prices > a {
-    padding: 12px;
-    gap: 8px;
+    padding: 12px 14px;
+    gap: 10px;
   }
-  .reference-prices svg {
-    display: none;
+  .price-card-action {
+    width: 26px;
+    height: 26px;
   }
 }
 @media (max-width: 1000px) {
@@ -2294,6 +2411,18 @@
   .farmer-crops > span {
     font-size: 10px;
     padding: 3px 6px;
+  }
+  .reference-home .how-grid {
+    gap: 14px;
+  }
+  .reference-home .how-grid > div {
+    padding: 22px 16px;
+  }
+  .reference-home .how-grid h3 {
+    font-size: 14.5px;
+  }
+  .reference-home .how-grid p {
+    font-size: 12px;
   }
   .farm-banner h1 {
     font-size: 36px;
@@ -2768,27 +2897,53 @@
   .reference-cta .btn {
     font-size: 10px;
   }
-  .reference-prices {
-    grid-template-columns: 1fr 1fr;
+  .reference-home .how-grid {
+    grid-template-columns: 1fr;
     gap: 12px;
   }
+  .reference-home .how-grid > div {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 22px 18px;
+  }
+  .reference-home .step-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+  }
+  .reference-home .how-grid h3 {
+    font-size: 15px;
+  }
+  .reference-home .how-grid p {
+    font-size: 12.5px;
+    max-width: 300px;
+  }
+  .reference-prices {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
   .reference-prices > a {
-    padding: 13px 10px;
+    padding: 12px 10px;
     gap: 9px;
   }
-  .reference-prices img {
+  .reference-prices img,
+  .price-thumb-icon {
     width: 34px;
     height: 34px;
   }
   .reference-prices strong {
-    font-size: 11px;
+    font-size: 12px;
   }
   .reference-prices b {
-    font-size: 10px;
+    font-size: 11px;
   }
   .reference-prices small {
-    font-size: 7px;
-    line-height: 1.5;
+    font-size: 9.5px;
+    line-height: 1.4;
+  }
+  .price-card-action {
+    display: none;
   }
   .farm-banner > .container {
     min-height: 190px;

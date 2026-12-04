@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useMarket } from '../../context/AppContext';
 import { images, categories } from '../../data/catalog';
+import { categoryArt } from '../../data/visuals';
 import { money } from '../../utils/helpers';
 import { Img, SectionHeading } from '../../components/common/UI';
 import { ProductGrid, CategoryCard } from '../../components/product/ProductCard';
@@ -146,10 +147,13 @@ export default function Home() {
             [Search, 'Discover fresh produce', 'Explore products from Sri Lankan farms.'],
             [Handshake, 'Buy directly from farmers', 'Choose what you love at a fair price.'],
             [Truck, 'Enjoy farm-fresh goodness', 'Home delivery or convenient farm pickup.'],
-          ].map(([Icon, title, text]) => (
+          ].map(([Icon, title, text], i) => (
             <div key={title}>
-              <div className="step-icon">
-                <Icon size={28} />
+              <span className="how-step-num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="step-icon" aria-hidden="true">
+                <Icon size={26} />
               </div>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -163,19 +167,37 @@ export default function Home() {
           description="Current asking prices from published marketplace listings."
         />
         <div className="reference-prices">
-          {prices.slice(0, 4).map((price, index) => (
-            <Link to={'/products?search=' + encodeURIComponent(price.productName)} key={index}>
-              <span>
-                <strong>{price.productName}</strong>
-                <b>
-                  {money(price.averagePrice)} / {price.unit}
-                </b>
-                <small>
-                  {price.district} · {price.sampleCount} listings
-                </small>
-              </span>
-            </Link>
-          ))}
+          {prices.slice(0, 4).map((price, index) => {
+            const match = visible.find(
+              (p) => p.name.toLowerCase() === String(price.productName || '').toLowerCase(),
+            );
+            const thumb = match?.images?.[0] || categoryArt[price.category]?.image;
+            const CategoryIcon = categoryArt[price.category]?.icon || Leaf;
+            return (
+              <Link to={'/products?search=' + encodeURIComponent(price.productName)} key={index}>
+                {thumb ? (
+                  <Img src={thumb} alt={price.productName} />
+                ) : (
+                  <span className="price-thumb-icon" aria-hidden="true">
+                    <CategoryIcon size={18} />
+                  </span>
+                )}
+                <span className="price-card-copy">
+                  <strong>{price.productName}</strong>
+                  <b>
+                    {money(price.averagePrice)} / {price.unit}
+                  </b>
+                  <small>
+                    {price.district} · {price.sampleCount}{' '}
+                    {price.sampleCount === 1 ? 'listing' : 'listings'}
+                  </small>
+                </span>
+                <span className="price-card-action" aria-hidden="true">
+                  <ArrowRight size={15} />
+                </span>
+              </Link>
+            );
+          })}
           {!prices.length && <p>Prices will appear when farmers publish their products.</p>}
         </div>
       </section>
