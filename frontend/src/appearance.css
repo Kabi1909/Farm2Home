@@ -502,6 +502,90 @@
   border-color: var(--ui-accent);
 }
 
+:root[data-theme='dark'] .dashboard-shell .farm-hero-banner {
+  background:
+    radial-gradient(circle at 92% 16%, rgb(137 196 122 / 14%), transparent 48%),
+    linear-gradient(125deg, #1d2e23 0%, #17241c 60%, #131e17 100%);
+  border-color: var(--ui-line);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 26%);
+}
+
+:root[data-theme='dark'] .farm-hero-botanical {
+  color: rgb(161 216 149 / 7%);
+}
+
+:root[data-theme='dark'] .farm-hero-avatar {
+  border-color: #2f4636;
+  background: linear-gradient(135deg, #2d5837, #3d7548);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 32%);
+}
+
+:root[data-theme='dark'] .farm-hero-farm {
+  color: #d7efd0;
+}
+
+:root[data-theme='dark'] .farm-hero-rating {
+  background: #46371e;
+  border-color: #7c6031;
+  color: #ffe0a1;
+}
+
+:root[data-theme='dark'] .farm-hero-rating.new-grower {
+  background: #233c2a;
+  border-color: #3d6346;
+  color: #bfe8b3;
+}
+
+:root[data-theme='dark'] .farm-hero-bottom {
+  border-top-color: rgb(161 216 149 / 12%);
+}
+
+:root[data-theme='dark'] .farm-hero-pill.amber {
+  background: #46371e;
+  border-color: #7c6031;
+  color: #ffe0a1;
+}
+
+:root[data-theme='dark'] .farm-hero-pill.terracotta {
+  background: #45261e;
+  border-color: #7f4434;
+  color: #ffcab5;
+}
+
+:root[data-theme='dark'] .farm-hero-pill.green {
+  background: #223b29;
+  border-color: #3d6447;
+  color: #c3edb7;
+}
+
+:root[data-theme='dark'] .farm-hero-pill.calm {
+  background: rgb(255 255 255 / 6%);
+  border-color: var(--ui-line);
+  color: #cde6c5;
+}
+
+:root[data-theme='dark'] .dashboard-avatar-img {
+  border-color: #2b3f31;
+}
+
+:root[data-theme='dark'] .dashboard-shell .sidebar-count:not(.amber):not(.terracotta) {
+  background: #294a32;
+  color: #d4f0cc;
+  border-color: #466e4d;
+}
+
+:root[data-theme='dark'] .dashboard-shell .sidebar-count.amber {
+  background: #4e3d21;
+  border-color: #826736;
+  color: #ffe0a1;
+}
+
+:root[data-theme='dark'] .dashboard-shell .sidebar-count.terracotta {
+  background: #4b2820;
+  border-color: #874938;
+  color: #ffccb8;
+}
+
 :root[data-theme='dark']
   :is(.recent-orders > a, .dashboard-identity, .spec-list > div, .cart-item, .checkout-line) {
   border-color: var(--ui-line);
@@ -951,6 +1035,7 @@
   .price-card-action,
   .reference-home .how-grid > div,
   .reference-home .step-icon,
+  .farm-hero-pill,
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }
@@ -962,7 +1047,8 @@
     .pagination button,
     .view-buttons button,
     .product-view,
-    .management-more-btn
+    .management-more-btn,
+    a.farm-hero-pill
   ):hover,
   :is(
     .btn,
@@ -975,7 +1061,8 @@
     .management-more-btn,
     .text-link,
     .filter-chips button,
-    .role-picker button
+    .role-picker button,
+    a.farm-hero-pill
   ):active,
   .filter-chips button:hover svg,
   :is(.btn, .text-link):hover svg,

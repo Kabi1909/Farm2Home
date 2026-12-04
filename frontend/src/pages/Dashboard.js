@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Package,
@@ -8,6 +9,11 @@ import {
   ArrowUpRight,
   Calendar,
   AlertTriangle,
+  MapPin,
+  Star,
+  Store,
+  Plus,
+  CheckCircle2,
 } from 'lucide-react';
 import { useAuth, useMarket, useCart, useWishlist } from '../context/AppContext';
 import { PageHeading, SectionHeading, EmptyState, StockBadge, Img } from '../components/common/UI';
@@ -48,11 +54,32 @@ export default function Dashboard() {
   const { products, orders, reviews, recent } = useMarket();
   const { cart } = useCart();
   const { wishlist } = useWishlist();
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  useEffect(() => {
+    setHeroImgFailed(false);
+  }, [user.image]);
   const farmer = user.role === 'farmer';
   const own = orders.filter((o) => (farmer ? o.farmerId === user.id : o.customerId === user.id)),
     listings = products.filter((p) => p.farmerId === user.id);
   const completed = own.filter((o) => o.status === 'Completed');
   const available = products.filter((p) => p.enabled && !p.draft);
+  const pendingCount = own.filter((o) => o.status === 'Pending').length;
+  const lowStockCount = listings.filter((p) => p.quantity > 0 && p.quantity < 5).length;
+  const upcomingCount = listings.filter((p) => p.availability === 'Upcoming Harvest').length;
+  const farmerReviews = reviews.filter((r) => r.farmerId === user.id);
+  const ratingValue =
+    Number(user.rating) ||
+    (farmerReviews.length
+      ? farmerReviews.reduce((s, r) => s + r.rating, 0) / farmerReviews.length
+      : 0);
+  const firstName = (user.name || 'Farmer').trim().split(/\s+/)[0];
+  const initials = (user.name || 'F')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
   const stats = farmer
     ? [
         [
@@ -62,20 +89,8 @@ export default function Dashboard() {
           'green',
           '/farmer/products',
         ],
-        [
-          'Upcoming harvests',
-          listings.filter((p) => p.availability === 'Upcoming Harvest').length,
-          Calendar,
-          'amber',
-          '/farmer/products',
-        ],
-        [
-          'Pending orders',
-          own.filter((o) => o.status === 'Pending').length,
-          Package,
-          'amber',
-          '/farmer/orders',
-        ],
+        ['Upcoming harvests', upcomingCount, Calendar, 'amber', '/farmer/products'],
+        ['Pending orders', pendingCount, Package, 'amber', '/farmer/orders'],
         ['Completed orders', completed.length, ShoppingBag, 'green', '/farmer/orders'],
         [
           'Revenue',
@@ -84,13 +99,7 @@ export default function Dashboard() {
           'green',
           '/farmer/analytics',
         ],
-        [
-          'Low stock',
-          listings.filter((p) => p.quantity > 0 && p.quantity < 5).length,
-          AlertTriangle,
-          'terracotta',
-          '/farmer/products',
-        ],
+        ['Low stock', lowStockCount, AlertTriangle, 'terracotta', '/farmer/products'],
       ]
     : [
         [
@@ -112,21 +121,114 @@ export default function Dashboard() {
       ];
   return (
     <>
-      <PageHeading
-        eyebrow={farmer ? 'A GOOD DAY TO GROW' : 'YOUR LITTLE CORNER OF FRESH'}
-        title={`Hello, ${user.name.split(' ')[0]}.`}
-        description={
-          farmer
-            ? 'Here’s what’s growing in your farm today.'
-            : 'Good food and fresh possibilities are waiting.'
-        }
-        action={
-          <Link className="btn" to={farmer ? '/farmer/products/new' : '/products'}>
-            {farmer ? 'Add a harvest' : 'Find something fresh'}
-            <ArrowUpRight size={17} />
-          </Link>
-        }
-      />
+      {farmer ? (
+        <section className="farm-hero-banner" aria-label="Farm overview banner">
+          <div className="farm-hero-botanical" aria-hidden="true">
+            <Sprout size={148} strokeWidth={1.1} />
+          </div>
+          <div className="farm-hero-top">
+            <div className="farm-hero-identity">
+              <div className="farm-hero-avatar">
+                {user.image && !heroImgFailed ? (
+                  <img
+                    src={user.image}
+                    alt={user.farm || user.name}
+                    onError={() => setHeroImgFailed(true)}
+                  />
+                ) : (
+                  <span className="farm-hero-avatar-initial" aria-hidden="true">
+                    {initials}
+                  </span>
+                )}
+              </div>
+              <div className="farm-hero-copy">
+                <span className="eyebrow">A GOOD DAY TO GROW</span>
+                <h1>Hello, {firstName}.</h1>
+                <div className="farm-hero-meta">
+                  {user.farm && (
+                    <span className="farm-hero-farm">
+                      <Store size={13} aria-hidden="true" />
+                      {user.farm}
+                    </span>
+                  )}
+                  {user.district && (
+                    <span className="farm-hero-location">
+                      <MapPin size={13} aria-hidden="true" />
+                      {user.district}
+                    </span>
+                  )}
+                  {ratingValue > 0 ? (
+                    <span className="farm-hero-rating">
+                      <Star size={13} fill="currentColor" aria-hidden="true" />
+                      {ratingValue.toFixed(1)}
+                      {farmerReviews.length > 0 ? ` (${farmerReviews.length})` : ''}
+                    </span>
+                  ) : (
+                    <span className="farm-hero-rating new-grower">
+                      <Sprout size={13} aria-hidden="true" />
+                      New grower
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="farm-hero-bottom">
+            <div className="farm-hero-pills">
+              {pendingCount > 0 && (
+                <Link className="farm-hero-pill amber" to="/farmer/orders">
+                  <Package size={13} aria-hidden="true" />
+                  {pendingCount} pending {pendingCount === 1 ? 'order' : 'orders'}
+                </Link>
+              )}
+              {lowStockCount > 0 && (
+                <Link className="farm-hero-pill terracotta" to="/farmer/products">
+                  <AlertTriangle size={13} aria-hidden="true" />
+                  {lowStockCount} low-stock {lowStockCount === 1 ? 'item' : 'items'}
+                </Link>
+              )}
+              {upcomingCount > 0 && (
+                <Link className="farm-hero-pill green" to="/farmer/products">
+                  <Calendar size={13} aria-hidden="true" />
+                  {upcomingCount} upcoming {upcomingCount === 1 ? 'harvest' : 'harvests'}
+                </Link>
+              )}
+              {pendingCount === 0 && lowStockCount === 0 && (
+                <span className="farm-hero-pill calm">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  All caught up today
+                </span>
+              )}
+            </div>
+            <div className="farm-hero-actions">
+              <Link className="btn" to="/farmer/products/new">
+                <Plus size={16} aria-hidden="true" />
+                Add a harvest
+              </Link>
+              <Link className="btn secondary" to="/farmer/products">
+                <Sprout size={15} aria-hidden="true" />
+                Manage products
+              </Link>
+              <Link className="btn secondary" to={'/farmers/' + user.id}>
+                View public farm
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <PageHeading
+          eyebrow="YOUR LITTLE CORNER OF FRESH"
+          title={`Hello, ${firstName}.`}
+          description="Good food and fresh possibilities are waiting."
+          action={
+            <Link className="btn" to="/products">
+              Find something fresh
+              <ArrowUpRight size={17} />
+            </Link>
+          }
+        />
+      )}
       {farmer && !user.farm && (
         <div className="notice">
           <Sprout />

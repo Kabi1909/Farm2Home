@@ -11,6 +11,11 @@
 }
 
 .dashboard-shell .dashboard-sidebar {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  scrollbar-width: thin;
   padding: 22px 16px;
   border: 1px solid #dce5d9;
   border-radius: 20px;
@@ -50,6 +55,16 @@
   border: 3px solid #f3f7ef;
 }
 
+.dashboard-shell .dashboard-avatar-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid #f3f7ef;
+  display: block;
+}
+
 .dashboard-shell .dashboard-sidebar > .eyebrow {
   display: block;
   margin: 0 12px 12px;
@@ -80,9 +95,31 @@
 
 .dashboard-shell .sidebar-count {
   min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
   text-align: center;
   font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
   border: 1px solid #c9dbc5;
+}
+
+.dashboard-shell .dashboard-sidebar nav > a.active .sidebar-count:not(.amber):not(.terracotta) {
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+  border-color: rgb(255 255 255 / 35%);
+}
+
+.dashboard-shell .sidebar-count.amber {
+  background: #fcf3df;
+  color: #8f5c14;
+  border-color: #e8cc8f;
+}
+
+.dashboard-shell .sidebar-count.terracotta {
+  background: #fbefe7;
+  color: #a24f2c;
+  border-color: #e3bca6;
 }
 
 .dashboard-shell .sidebar-bottom {
@@ -135,6 +172,206 @@
 .dashboard-shell .page-heading .eyebrow {
   font-size: 10px;
   letter-spacing: 1.6px;
+}
+
+.dashboard-shell .farm-hero-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px;
+  margin: 0 0 26px;
+  background:
+    radial-gradient(circle at 92% 16%, rgb(134 191 112 / 22%), transparent 46%),
+    linear-gradient(125deg, #e5f0dd 0%, #f3f8ee 56%, #fafcf7 100%);
+  border: 1px solid #d2e0cc;
+  border-radius: 20px;
+  box-shadow: 0 8px 26px rgb(33 78 44 / 6%);
+}
+
+.farm-hero-botanical {
+  position: absolute;
+  right: -12px;
+  bottom: -22px;
+  color: rgb(33 78 44 / 7%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.farm-hero-top,
+.farm-hero-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.farm-hero-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.farm-hero-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2f6b3b, #4c8c53);
+  color: #fff;
+  border: 3px solid rgb(255 255 255 / 92%);
+  box-shadow: 0 6px 18px rgb(33 78 44 / 16%);
+  display: grid;
+  place-items: center;
+}
+
+.farm-hero-avatar > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.farm-hero-avatar-initial {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.farm-hero-copy {
+  min-width: 0;
+}
+
+.farm-hero-copy .eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+
+.farm-hero-copy h1 {
+  margin: 4px 0 7px;
+  font-size: clamp(24px, 2.5vw, 34px);
+  letter-spacing: -0.9px;
+  line-height: 1.15;
+  color: #1b4325;
+}
+
+.farm-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--dashboard-muted);
+}
+
+.farm-hero-farm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: #214e2c;
+}
+
+.farm-hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.farm-hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fcf3df;
+  border: 1px solid #e7cd95;
+  color: #8c5a12;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.farm-hero-rating.new-grower {
+  background: #e5f1de;
+  border-color: #c7ddc0;
+  color: #245730;
+}
+
+.farm-hero-bottom {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(33 78 44 / 10%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+}
+
+.farm-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.farm-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+a.farm-hero-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgb(33 78 44 / 10%);
+}
+
+a.farm-hero-pill:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.farm-hero-pill.amber {
+  background: #fcf3df;
+  border-color: #e7cd95;
+  color: #8c5a12;
+}
+
+.farm-hero-pill.terracotta {
+  background: #fbefe7;
+  border-color: #e3bda7;
+  color: #9c4a28;
+}
+
+.farm-hero-pill.green {
+  background: #e4f2dd;
+  border-color: #c2dbb9;
+  color: #22552e;
+}
+
+.farm-hero-pill.calm {
+  background: rgb(255 255 255 / 78%);
+  border-color: #d1e0ca;
+  color: #2e5d38;
+}
+
+.farm-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-shell .farm-hero-actions .btn {
+  min-height: 40px;
+  padding: 9px 15px;
+  font-size: 12.5px;
 }
 
 .dashboard-shell .btn {
@@ -591,6 +828,9 @@
     padding-top: 20px;
   }
   .dashboard-shell .dashboard-sidebar {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
     margin-bottom: 22px;
   }
   .dashboard-shell .page-heading {
@@ -600,6 +840,29 @@
   .dashboard-shell .page-heading .btn {
     width: 100%;
     font-size: 13px;
+  }
+  .dashboard-shell .farm-hero-banner {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+  .farm-hero-identity {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .farm-hero-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+  }
+  .farm-hero-avatar-initial {
+    font-size: 20px;
+  }
+  .farm-hero-actions {
+    width: 100%;
+  }
+  .dashboard-shell .farm-hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
   .dashboard-shell .stat-card {
     padding: 16px 12px;
@@ -649,7 +912,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dashboard-shell
-    :is(.btn, .dashboard-sidebar nav > a, .recent-orders > a, .stat-card-link, .stat-card-arrow) {
+    :is(
+      .btn,
+      .dashboard-sidebar nav > a,
+      .recent-orders > a,
+      .stat-card-link,
+      .stat-card-arrow,
+      .farm-hero-pill
+    ) {
     transition: none;
+  }
+  a.farm-hero-pill:hover,
+  a.farm-hero-pill:active {
+    transform: none;
   }
 }
