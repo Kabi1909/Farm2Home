@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Check, Package, ArrowRight } from 'lucide-react';
+import { Check, Package, ArrowRight, Truck, Store } from 'lucide-react';
 import { useAuth, useMarket, useUI } from '../../context/AppContext';
 import { orderSteps } from '../../data/catalog';
 import { money } from '../../utils/helpers';
@@ -119,46 +119,61 @@ export default function Orders() {
       </div>
       {filtered.length ? (
         <div className="order-list">
-          {filtered.map((o) => (
-            <article className="panel order-card" key={o.id}>
-              <div className="between">
-                <div>
-                  <Link to={'/' + user.role + '/orders/' + o.id}>
-                    <h3>{o.displayName}</h3>
-                  </Link>
-                  <p>
-                    {o.date} ·{' '}
-                    {farmer ? o.customer : farmers.find((f) => f.id === o.farmerId)?.farm}
-                  </p>
-                </div>
-                <StockBadge status={o.status} />
-              </div>
-              <div className="order-items-preview">
-                {o.items.map((i) => (
-                  <div key={i.productId}>
-                    <Img src={i.image} alt={i.name} />
-                    <span>
-                      <strong>{i.name}</strong>
-                      <small>
-                        {i.quantity} {i.unit}
-                        {i.preorder ? ' · Pre-order' : ''}
-                      </small>
-                    </span>
+          {filtered.map((o) => {
+            const visibleItems = o.items.slice(0, 3);
+            const extraCount = o.items.length - visibleItems.length;
+            return (
+              <article className="panel order-card" key={o.id}>
+                <div className="between">
+                  <div>
+                    <Link to={'/' + user.role + '/orders/' + o.id}>
+                      <h3>{o.displayName}</h3>
+                    </Link>
+                    <p>
+                      {o.date} ·{' '}
+                      {farmer ? o.customer : farmers.find((f) => f.id === o.farmerId)?.farm}
+                    </p>
                   </div>
-                ))}
-              </div>
-              <div className="between">
-                <span>
-                  <strong>{money(o.total)}</strong> ·{' '}
-                  {o.fulfillment === 'pickup' ? 'Farm pickup' : 'Home delivery'}
-                </span>
-                <Link className="text-link" to={'/' + user.role + '/orders/' + o.id}>
-                  View order <ArrowRight size={16} />
-                </Link>
-              </div>
-              {farmer && <OrderActions order={o} />}
-            </article>
-          ))}
+                  <div className="order-card-badges">
+                    <span className="order-fulfillment-pill">
+                      {o.fulfillment === 'pickup' ? <Store size={12} /> : <Truck size={12} />}
+                      {o.fulfillment === 'pickup' ? 'Farm pickup' : 'Home delivery'}
+                    </span>
+                    <StockBadge status={o.status} />
+                  </div>
+                </div>
+                <div className="order-items-preview">
+                  {visibleItems.map((i) => (
+                    <div key={i.productId}>
+                      <Img src={i.image} alt={i.name} />
+                      <span>
+                        <strong>{i.name}</strong>
+                        <small>
+                          {i.quantity} {i.unit}
+                          {i.preorder ? ' · Pre-order' : ''}
+                        </small>
+                      </span>
+                    </div>
+                  ))}
+                  {extraCount > 0 && (
+                    <span className="order-items-more">
+                      +{extraCount} more {extraCount === 1 ? 'item' : 'items'}
+                    </span>
+                  )}
+                </div>
+                <div className="between">
+                  <span>
+                    <strong>{money(o.total)}</strong> · {o.items.length}{' '}
+                    {o.items.length === 1 ? 'item' : 'items'}
+                  </span>
+                  <Link className="text-link" to={'/' + user.role + '/orders/' + o.id}>
+                    View order <ArrowRight size={16} />
+                  </Link>
+                </div>
+                {farmer && <OrderActions order={o} />}
+              </article>
+            );
+          })}
         </div>
       ) : (
         <EmptyState

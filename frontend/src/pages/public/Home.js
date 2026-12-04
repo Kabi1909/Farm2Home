@@ -16,9 +16,10 @@ import {
 import { useMarket } from '../../context/AppContext';
 import { images, categories } from '../../data/catalog';
 import { money } from '../../utils/helpers';
-import { Img, SectionHeading, RatingStars } from '../../components/common/UI';
+import { Img, SectionHeading } from '../../components/common/UI';
 import { ProductGrid, CategoryCard } from '../../components/product/ProductCard';
 import FarmerCard from '../../components/farmer/FarmerCard';
+import { ReviewCard } from '../../components/order/Reviews';
 
 function pickDiverse(list, count) {
   const result = [];
@@ -182,11 +183,12 @@ export default function Home() {
         <SectionHeading title="Loved by Our Community" />
         <div className="testimonial-grid">
           {reviews.slice(0, 3).map((review) => (
-            <article key={review.id}>
-              <RatingStars rating={review.rating} />
-              <blockquote>“{review.comment}”</blockquote>
-              <strong>{review.customer}</strong>
-            </article>
+            <ReviewCard
+              key={review.id}
+              review={review}
+              productName={products.find((p) => p.id === review.productId)?.name}
+              variant="testimonial"
+            />
           ))}
           {!reviews.length && <p>Customer reviews will appear after completed orders.</p>}
         </div>

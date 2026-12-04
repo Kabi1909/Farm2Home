@@ -20,9 +20,13 @@ import {
 } from '../components/dashboard/Charts';
 import { ReviewCard } from '../components/order/Reviews';
 import { money } from '../utils/helpers';
-export function StatCard({ label, value, Icon = Package, note }) {
+export function StatCard({ label, value, Icon = Package, note, tone = 'green', to }) {
+  const Tag = to ? Link : 'div';
   return (
-    <div className="stat-card">
+    <Tag
+      className={'stat-card tone-' + tone + (to ? ' stat-card-link' : '')}
+      {...(to ? { to } : {})}
+    >
       <div>
         <span>{label}</span>
         <span className="stat-icon" aria-hidden="true">
@@ -31,7 +35,12 @@ export function StatCard({ label, value, Icon = Package, note }) {
       </div>
       <strong>{value}</strong>
       {note && <small>{note}</small>}
-    </div>
+      {to && (
+        <span className="stat-card-arrow" aria-hidden="true">
+          <ArrowUpRight size={15} />
+        </span>
+      )}
+    </Tag>
   );
 }
 export default function Dashboard() {
@@ -46,19 +55,41 @@ export default function Dashboard() {
   const available = products.filter((p) => p.enabled && !p.draft);
   const stats = farmer
     ? [
-        ['Active products', listings.filter((p) => p.enabled && !p.draft).length, Sprout],
+        [
+          'Active products',
+          listings.filter((p) => p.enabled && !p.draft).length,
+          Sprout,
+          'green',
+          '/farmer/products',
+        ],
         [
           'Upcoming harvests',
           listings.filter((p) => p.availability === 'Upcoming Harvest').length,
           Calendar,
+          'amber',
+          '/farmer/products',
         ],
-        ['Pending orders', own.filter((o) => o.status === 'Pending').length, Package],
-        ['Completed orders', completed.length, ShoppingBag],
-        ['Revenue', money(completed.reduce((s, o) => s + o.subtotal, 0)), TrendingUp],
+        [
+          'Pending orders',
+          own.filter((o) => o.status === 'Pending').length,
+          Package,
+          'amber',
+          '/farmer/orders',
+        ],
+        ['Completed orders', completed.length, ShoppingBag, 'green', '/farmer/orders'],
+        [
+          'Revenue',
+          money(completed.reduce((s, o) => s + o.subtotal, 0)),
+          TrendingUp,
+          'green',
+          '/farmer/analytics',
+        ],
         [
           'Low stock',
           listings.filter((p) => p.quantity > 0 && p.quantity < 5).length,
           AlertTriangle,
+          'terracotta',
+          '/farmer/products',
         ],
       ]
     : [
@@ -66,10 +97,18 @@ export default function Dashboard() {
           'Active orders',
           own.filter((o) => !['Completed', 'Cancelled'].includes(o.status)).length,
           Package,
+          'amber',
+          '/customer/orders',
         ],
-        ['Completed orders', completed.length, ShoppingBag],
-        ['Your favourites', wishlist.length, Heart],
-        ['Basket items', cart.reduce((s, i) => s + i.quantity, 0), Sprout],
+        ['Completed orders', completed.length, ShoppingBag, 'green', '/customer/orders'],
+        ['Your favourites', wishlist.length, Heart, 'terracotta', '/customer/wishlist'],
+        [
+          'Basket items',
+          cart.reduce((s, i) => s + i.quantity, 0),
+          Sprout,
+          'green',
+          '/customer/cart',
+        ],
       ];
   return (
     <>
@@ -101,8 +140,8 @@ export default function Dashboard() {
         </div>
       )}
       <div className={'stats-grid ' + (farmer ? 'six' : '')}>
-        {stats.map(([label, value, Icon]) => (
-          <StatCard key={label} label={label} value={value} Icon={Icon} />
+        {stats.map(([label, value, Icon, tone, to]) => (
+          <StatCard key={label} label={label} value={value} Icon={Icon} tone={tone} to={to} />
         ))}
       </div>
       {farmer && (
@@ -179,7 +218,11 @@ export default function Dashboard() {
               .filter((r) => r.farmerId === user.id)
               .slice(0, 3)
               .map((r) => (
-                <ReviewCard key={r.id} review={r} />
+                <ReviewCard
+                  key={r.id}
+                  review={r}
+                  productName={products.find((p) => p.id === r.productId)?.name}
+                />
               ))}
           </div>
         </>
@@ -246,12 +289,23 @@ export function Analytics() {
       />
       <div className="stats-grid">
         {[
-          ['Revenue', money(revenue)],
-          ['Completed orders', completed.length],
-          ['Units sold', Object.values(totals).reduce((s, n) => s + n, 0)],
-          ['Average order', money(completed.length ? revenue / completed.length : 0)],
-        ].map(([label, value]) => (
-          <StatCard key={label} label={label} value={value} />
+          ['Revenue', money(revenue), TrendingUp, 'green'],
+          ['Completed orders', completed.length, ShoppingBag, 'green', '/farmer/orders'],
+          [
+            'Units sold',
+            Object.values(totals).reduce((s, n) => s + n, 0),
+            Package,
+            'amber',
+            '/farmer/products',
+          ],
+          [
+            'Average order',
+            money(completed.length ? revenue / completed.length : 0),
+            TrendingUp,
+            'terracotta',
+          ],
+        ].map(([label, value, Icon, tone, to]) => (
+          <StatCard key={label} label={label} value={value} Icon={Icon} tone={tone} to={to} />
         ))}
       </div>
       <div className="notice">

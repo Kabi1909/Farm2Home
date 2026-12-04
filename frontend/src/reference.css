@@ -867,8 +867,62 @@
 .reference-home .testimonial-grid article {
   padding: 20px;
 }
-.reference-home .testimonial-grid article > strong {
-  font-size: 11px;
+.review-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.review-product-head {
+  margin-bottom: 10px;
+}
+.review-product-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: #edf5ea;
+  border: 1px solid #d7e7d3;
+  color: #214e2c;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.review-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.review-card-testimonial blockquote {
+  margin: 14px 0 18px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #4f5e4b;
+}
+.review-card-testimonial .review-author {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.review-card-testimonial strong {
+  display: block;
+  font-size: 12px;
+}
+.review-card-testimonial small {
+  display: block;
+  font-size: 10px;
+  color: #8d9684;
+  margin-top: 2px;
 }
 .farm-banner {
   background:

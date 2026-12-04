@@ -59,10 +59,11 @@ export default function Reviews() {
       {own.length ? (
         <div className="review-grid">
           {own.map((r) => (
-            <div key={r.id}>
-              <h3>{products.find((p) => p.id === r.productId)?.name || 'Previous product'}</h3>
-              <ReviewCard review={r} />
-            </div>
+            <ReviewCard
+              key={r.id}
+              review={r}
+              productName={products.find((p) => p.id === r.productId)?.name || 'Previous product'}
+            />
           ))}
         </div>
       ) : (

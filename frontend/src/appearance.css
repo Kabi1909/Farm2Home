@@ -384,10 +384,31 @@
   color: #ffb5a3;
 }
 
-:root[data-theme='dark']
-  :is(.stat-card:nth-child(3n + 2) .stat-icon, .stat-card:nth-child(3n) .stat-icon) {
+:root[data-theme='dark'] .stat-card.tone-green .stat-icon {
+  background: #25392c;
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .stat-card.tone-amber {
+  border-top-color: #9e7a34;
+}
+
+:root[data-theme='dark'] .stat-card.tone-amber .stat-icon {
   background: #3c3826;
   color: #edcf91;
+}
+
+:root[data-theme='dark'] .stat-card.tone-terracotta {
+  border-top-color: #9b5c43;
+}
+
+:root[data-theme='dark'] .stat-card.tone-terracotta .stat-icon {
+  background: #422921;
+  color: #f3b59c;
+}
+
+:root[data-theme='dark'] .stat-card-link:hover {
+  border-color: var(--ui-accent);
 }
 
 :root[data-theme='dark']
@@ -595,6 +616,67 @@
 :root[data-theme='dark'] .farmer-new-grower {
   background: #294a32;
   color: #c3edb7;
+}
+
+:root[data-theme='dark'] .order-fulfillment-pill {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .order-items-more {
+  background: #294a32;
+  border-color: #3e6848;
+  color: #c3edb7;
+}
+
+:root[data-theme='dark'] .management-alert.warning {
+  background: #514022;
+  color: #ffe0a1;
+}
+
+:root[data-theme='dark'] .management-alert.danger {
+  background: #472521;
+  color: #ffb5a3;
+}
+
+:root[data-theme='dark'] .management-more-btn {
+  background: var(--ui-surface);
+  border-color: var(--ui-line);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .management-more-btn:hover {
+  background: var(--ui-raised);
+}
+
+:root[data-theme='dark'] .management-menu {
+  background: var(--ui-surface);
+  border-color: var(--ui-line);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 36%);
+}
+
+:root[data-theme='dark'] .management-menu :is(a, button) {
+  color: var(--ui-text);
+}
+
+:root[data-theme='dark'] .management-menu :is(a, button):hover {
+  background: var(--ui-raised);
+}
+
+:root[data-theme='dark'] .management-menu button.danger {
+  color: #ffb5a3;
+}
+
+:root[data-theme='dark'] .review-product-pill {
+  background: #294a32;
+  border-color: #3e6848;
+  color: #c3edb7;
+}
+
+:root[data-theme='dark'] .review-avatar {
+  background: var(--ui-raised);
+  color: var(--ui-accent);
 }
 
 :root[data-theme='dark'] .bulk-note {

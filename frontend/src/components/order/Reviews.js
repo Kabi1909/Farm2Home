@@ -2,13 +2,44 @@ import { useState } from 'react';
 import { Star } from 'lucide-react';
 import { useMarket, useAuth, useUI } from '../../context/AppContext';
 import { Field, RatingStars } from '../common/UI';
-export function ReviewCard({ review: r }) {
+export function ReviewCard({ review: r, productName, variant = 'default' }) {
+  const initial = (r.customer || 'C').trim().charAt(0).toUpperCase();
+  if (variant === 'testimonial') {
+    return (
+      <article className="review-card review-card-testimonial">
+        <div className="review-card-top">
+          <RatingStars rating={r.rating} />
+          {productName && <span className="review-product-pill">{productName}</span>}
+        </div>
+        <blockquote>“{r.comment}”</blockquote>
+        <div className="review-author">
+          <span className="initial-avatar review-avatar" aria-hidden="true">
+            {initial}
+          </span>
+          <div>
+            <strong>{r.customer}</strong>
+            {r.date && <small>{r.date}</small>}
+          </div>
+        </div>
+      </article>
+    );
+  }
   return (
     <article className="review-card">
+      {productName && (
+        <div className="review-product-head">
+          <span className="review-product-pill">{productName}</span>
+        </div>
+      )}
       <div className="between">
-        <div>
-          <strong>{r.customer}</strong>
-          <small>{r.date}</small>
+        <div className="review-author">
+          <span className="initial-avatar review-avatar" aria-hidden="true">
+            {initial}
+          </span>
+          <div>
+            <strong>{r.customer}</strong>
+            <small>{r.date}</small>
+          </div>
         </div>
         <RatingStars rating={r.rating} />
       </div>
