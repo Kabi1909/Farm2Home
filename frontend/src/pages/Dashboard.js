@@ -14,6 +14,8 @@ import {
   Store,
   Plus,
   CheckCircle2,
+  Truck,
+  Clock,
 } from 'lucide-react';
 import { useAuth, useMarket, useCart, useWishlist } from '../context/AppContext';
 import { PageHeading, SectionHeading, EmptyState, StockBadge, Img } from '../components/common/UI';
@@ -26,6 +28,14 @@ import {
 } from '../components/dashboard/Charts';
 import { ReviewCard } from '../components/order/Reviews';
 import { money } from '../utils/helpers';
+function daysUntilExpiry(expiryDate) {
+  if (!expiryDate) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(expiryDate + 'T00:00:00');
+  if (Number.isNaN(target.getTime())) return null;
+  return Math.ceil((target - today) / 86400000);
+}
 export function StatCard({ label, value, Icon = Package, note, tone = 'green', to }) {
   const Tag = to ? Link : 'div';
   return (
@@ -70,9 +80,18 @@ export default function Dashboard() {
   const readyNowCount = activeListings.filter(
     (p) => (p.availability === 'Available' || p.availability === 'Low Stock') && p.quantity > 0,
   ).length;
-  const harvestWatchItems = listings.filter(
-    (p) => p.quantity < 5 || p.availability === 'Upcoming Harvest',
-  );
+  const harvestWatchItems = listings
+    .map((p) => {
+      const expiryDays = p.enabled && !p.draft ? daysUntilExpiry(p.expiryDate) : null;
+      const isSoldOut = p.quantity === 0 || p.availability === 'Sold Out';
+      const isLowStock = p.quantity > 0 && p.quantity < 5;
+      const isExpiring = expiryDays !== null && expiryDays <= 3;
+      const isUpcoming = p.availability === 'Upcoming Harvest';
+      const priority = isSoldOut ? 0 : isExpiring ? 1 : isLowStock ? 2 : isUpcoming ? 3 : 9;
+      return { product: p, expiryDays, isSoldOut, isLowStock, isExpiring, isUpcoming, priority };
+    })
+    .filter((item) => item.priority < 9)
+    .sort((a, b) => a.priority - b.priority);
   const farmerReviews = reviews.filter((r) => r.farmerId === user.id);
   const ratingValue =
     Number(user.rating) ||
@@ -305,15 +324,35 @@ export default function Dashboard() {
               {own.length ? (
                 <div className="recent-orders ops-recent-orders">
                   {own.slice(0, 4).map((o) => (
-                    <Link key={o.id} to={'/farmer/orders/' + o.id}>
+                    <Link key={o.id} className="ops-order-row" to={'/farmer/orders/' + o.id}>
                       <Img src={o.items[0]?.image} alt={o.items[0]?.name} />
-                      <div>
-                        <strong>{o.displayName}</strong>
-                        <small>{o.items.map((i) => i.name).join(', ')}</small>
+                      <div className="ops-order-main">
+                        <div className="ops-order-title">
+                          <strong>{o.displayName}</strong>
+                          <span className="order-fulfillment-pill compact">
+                            {o.fulfillment === 'pickup' ? (
+                              <Store size={11} aria-hidden="true" />
+                            ) : (
+                              <Truck size={11} aria-hidden="true" />
+                            )}
+                            {o.fulfillment === 'pickup' ? 'Pickup' : 'Delivery'}
+                          </span>
+                        </div>
+                        <small className="ops-order-meta">
+                          <span>{o.customer}</span>
+                          {o.date && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span>{o.date}</span>
+                            </>
+                          )}
+                        </small>
                       </div>
-                      <StockBadge status={o.status} />
-                      <strong>{money(o.total)}</strong>
-                      <ArrowUpRight size={17} />
+                      <div className="ops-order-aside">
+                        <StockBadge status={o.status} />
+                        <strong>{money(o.total)}</strong>
+                      </div>
+                      <ArrowUpRight size={17} aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
@@ -333,27 +372,55 @@ export default function Dashboard() {
                 </Link>
               </div>
               {harvestWatchItems.length ? (
-                harvestWatchItems.map((p) => (
-                  <div key={p.id} className="between harvest-watch">
-                    <div className="harvest-watch-item">
-                      <Link to={'/farmer/products/' + p.id + '/edit'}>{p.name}</Link>
-                      <small>
-                        {p.quantity === 0
-                          ? 'Out of stock'
-                          : p.quantity < 5
-                            ? `${p.quantity} ${p.unit || 'units'} left`
-                            : p.availableDate
-                              ? `Available ${p.availableDate}`
-                              : 'Scheduled harvest'}
-                      </small>
+                harvestWatchItems.map(
+                  ({ product: p, expiryDays, isSoldOut, isLowStock, isExpiring, isUpcoming }) => (
+                    <div key={p.id} className="harvest-watch">
+                      <Img src={p.images?.[0]} alt={p.name} className="harvest-watch-thumb" />
+                      <div className="harvest-watch-item">
+                        <Link to={'/farmer/products/' + p.id + '/edit'}>{p.name}</Link>
+                        <div className="harvest-watch-meta">
+                          {isSoldOut ? (
+                            <span className="hw-stock danger">
+                              Sold out · 0 {p.unit || 'units'}
+                            </span>
+                          ) : isLowStock ? (
+                            <span className="hw-stock warn">
+                              {p.quantity} {p.unit || 'units'} left
+                            </span>
+                          ) : (
+                            <span className="hw-stock">
+                              {p.quantity} {p.unit || 'units'}
+                              {p.availableDate && isUpcoming ? ` · ${p.availableDate}` : ''}
+                            </span>
+                          )}
+                          {isExpiring && (
+                            <span className="hw-expiry">
+                              <Clock size={11} aria-hidden="true" />
+                              {expiryDays < 0
+                                ? 'Expired'
+                                : expiryDays === 0
+                                  ? 'Expires today'
+                                  : `Expires in ${expiryDays}d`}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="harvest-watch-actions">
+                        <StockBadge status={p.availability} />
+                        <Link className="hw-action-pill" to={'/farmer/products/' + p.id + '/edit'}>
+                          {isSoldOut || isLowStock ? 'Restock' : 'Edit'}
+                        </Link>
+                      </div>
                     </div>
-                    <StockBadge status={p.availability} />
-                  </div>
-                ))
+                  ),
+                )
               ) : (
-                <div className="ops-empty">
-                  <strong>Your stock is looking good.</strong>
-                  <p>No low-stock items or upcoming harvests need attention.</p>
+                <div className="harvest-healthy-card">
+                  <span className="harvest-healthy-icon" aria-hidden="true">
+                    <CheckCircle2 size={24} />
+                  </span>
+                  <strong>All harvests are well-stocked</strong>
+                  <p>No low-stock, sold-out, or expiring items need attention right now.</p>
                 </div>
               )}
             </section>
