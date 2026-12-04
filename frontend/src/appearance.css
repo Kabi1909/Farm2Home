@@ -38,7 +38,8 @@
   border-color: var(--ui-line);
 }
 
-:root[data-theme='dark'] :is(.field > span, .checkbox, .product-farmer > span, .results-bar label) {
+:root[data-theme='dark']
+  :is(.field > span, .checkbox, .product-farmer-info, .product-farmer > span, .results-bar label) {
   color: var(--ui-muted);
 }
 
@@ -350,6 +351,7 @@
     .role-picker button.selected,
     .pagination button.active,
     .view-buttons button.active,
+    .view-buttons button[aria-pressed='true'],
     .dashboard-sidebar nav > a.active
   ) {
   background: #345c3d;
@@ -530,6 +532,47 @@
   border-color: rgba(161, 216, 149, 0.3);
 }
 
+:root[data-theme='dark'] .product-farmer-initial {
+  background: var(--ui-raised);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] :is(.product-quality, .product-meta-chip) {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .product-meta-chip.upcoming {
+  background: #514022;
+  border-color: #7c5c26;
+  color: #ffe0a1;
+}
+
+:root[data-theme='dark'] .product-stock.sold-out {
+  color: #ffb5a3;
+}
+
+:root[data-theme='dark'] .product-view {
+  border-color: var(--ui-line);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .product-view:hover {
+  background: var(--ui-raised);
+}
+
+:root[data-theme='dark'] .category-symbol {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .category-arrow {
+  background: #377d48;
+  color: #fff;
+}
+
 :root[data-theme='dark'] .bulk-note {
   background: rgba(161, 216, 149, 0.1);
   border-color: rgba(161, 216, 149, 0.28);
@@ -636,11 +679,17 @@
   }
   .desktop-nav a,
   .mobile-nav a,
+  .category-card,
+  .category-photo > img,
+  .category-arrow,
   .farmer-card,
   .farmer-cover > img,
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }
+  .category-card:hover,
+  .category-card:hover .category-photo > img,
+  .category-card:hover .category-arrow,
   .farmer-card:hover,
   .farmer-card:hover .farmer-cover > img,
   :root[data-theme='dark']

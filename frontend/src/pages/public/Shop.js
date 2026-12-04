@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X, Leaf } from 'lucide-react';
+import { Search, SlidersHorizontal, X, Leaf, LayoutGrid, List } from 'lucide-react';
 import { useMarket } from '../../context/AppContext';
 import { categories, districts, towns, methods, qualities, statuses } from '../../data/catalog';
 import { filterProducts } from '../../utils/helpers';
@@ -187,14 +187,14 @@ export default function Shop() {
                   aria-pressed={view === 'grid'}
                   onClick={() => setView('grid')}
                 >
-                  ▦
+                  <LayoutGrid size={15} aria-hidden="true" />
                 </button>
                 <button
                   aria-label="List view"
                   aria-pressed={view === 'list'}
                   onClick={() => setView('list')}
                 >
-                  ☷
+                  <List size={15} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -209,7 +209,10 @@ export default function Shop() {
               </div>
             )}
             {filtered.length ? (
-              <ProductGrid products={filtered.slice((page - 1) * 12, page * 12)} />
+              <ProductGrid
+                products={filtered.slice((page - 1) * 12, page * 12)}
+                hideCategory={Boolean(params.get('category'))}
+              />
             ) : (
               <EmptyState
                 title="No products found."
