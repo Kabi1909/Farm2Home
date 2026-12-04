@@ -1,14 +1,33 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Leaf } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  Mail,
+  MapPin,
+  Send,
+  Leaf,
+  Clock,
+  CheckCircle2,
+  Sprout,
+  ArrowRight,
+  HelpCircle,
+} from 'lucide-react';
 import FarmBanner from '../../components/common/FarmBanner';
 import FarmMap from '../../components/map/FarmMap';
 import { Field, Select } from '../../components/common/UI';
 import { marketplaceApi } from '../../services/marketplaceApi.js';
 import { useUI } from '../../context/AppContext';
+const QUICK_TOPICS = [
+  { label: 'Order support', value: 'Order support' },
+  { label: 'Become a farmer', value: 'Farmer registration' },
+  { label: 'Delivery & pickup', value: 'Delivery & pickup' },
+  { label: 'Product question', value: 'Product question' },
+];
 export default function Contact() {
   const { notify } = useUI();
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [subject, setSubject] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   async function submit(event) {
     event.preventDefault();
@@ -22,6 +41,8 @@ export default function Contact() {
     try {
       await marketplaceApi.contact.send(values);
       form.reset();
+      setSubject('');
+      setSubmitted(true);
       notify('Your message has been sent successfully.');
     } catch (error) {
       const validationMessage = error.fields?.map((field) => field.message).join(' ');
@@ -45,83 +66,179 @@ export default function Contact() {
       />
       <div className="container contact-content">
         <div className="contact-grid">
-          <section className="panel">
+          <section className="panel contact-form-panel">
             <h2>Send Us a Message</h2>
             <p>Fill in the form below and we’ll get back to you as soon as possible.</p>
-            <form onSubmit={submit}>
-              <fieldset style={{ border: 0, padding: 0 }}>
-                <Field
-                  label="Full Name *"
-                  name="name"
-                  required
-                  minLength={2}
-                  placeholder="Enter your full name"
-                />
-                <Field
-                  label="Email Address *"
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="Enter your email address"
-                />
-                <Select
-                  label="Subject *"
-                  name="subject"
-                  required
-                  options={[
-                    { value: '', label: 'Select a subject' },
-                    'Order support',
-                    'Farmer registration',
-                    'Product question',
-                    'Delivery & pickup',
-                    'Feedback',
-                  ]}
-                />
-                <Field label="Message *">
-                  <textarea
-                    name="message"
-                    required
-                    minLength={10}
-                    placeholder="Write your message here..."
-                  />
-                </Field>
-                {submitError && (
-                  <p className="error-text" role="alert">
-                    {submitError}
-                  </p>
-                )}
-                <button className="btn full" disabled={submitting}>
-                  <Send size={16} />
-                  {submitting ? 'Sending…' : 'Send Message'}
+            {submitted ? (
+              <div className="contact-success-card" role="status">
+                <span className="contact-success-icon" aria-hidden="true">
+                  <CheckCircle2 size={28} />
+                </span>
+                <h3>Message sent!</h3>
+                <p>
+                  Thank you for reaching out. Our team has received your note and usually replies
+                  within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  className="btn secondary"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setSubmitError('');
+                  }}
+                >
+                  Send another message
                 </button>
-              </fieldset>
-            </form>
+              </div>
+            ) : (
+              <>
+                <div className="contact-topic-bar">
+                  <span className="contact-topic-label">Quick topic:</span>
+                  <div
+                    className="contact-topic-chips"
+                    role="group"
+                    aria-label="Quick topic selection"
+                  >
+                    {QUICK_TOPICS.map((topic) => (
+                      <button
+                        key={topic.value}
+                        type="button"
+                        className={
+                          'contact-topic-chip' + (subject === topic.value ? ' active' : '')
+                        }
+                        aria-pressed={subject === topic.value}
+                        onClick={() => setSubject(topic.value)}
+                      >
+                        {topic.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <form onSubmit={submit}>
+                  <fieldset style={{ border: 0, padding: 0 }}>
+                    <div className="contact-form-row">
+                      <Field
+                        label="Full Name *"
+                        name="name"
+                        required
+                        minLength={2}
+                        placeholder="Enter your full name"
+                      />
+                      <Field
+                        label="Email Address *"
+                        type="email"
+                        name="email"
+                        required
+                        placeholder="Enter your email address"
+                      />
+                    </div>
+                    <Select
+                      label="Subject *"
+                      name="subject"
+                      required
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
+                      options={[
+                        { value: '', label: 'Select a subject' },
+                        'Order support',
+                        'Farmer registration',
+                        'Product question',
+                        'Delivery & pickup',
+                        'Feedback',
+                      ]}
+                    />
+                    <Field label="Message *">
+                      <textarea
+                        name="message"
+                        required
+                        minLength={10}
+                        placeholder="Write your message here..."
+                      />
+                    </Field>
+                    {submitError && (
+                      <p className="error-text" role="alert">
+                        {submitError}
+                      </p>
+                    )}
+                    <button className="btn full" disabled={submitting}>
+                      <Send size={16} />
+                      {submitting ? 'Sending…' : 'Send Message'}
+                    </button>
+                  </fieldset>
+                </form>
+              </>
+            )}
           </section>
           <aside className="contact-details panel">
-            <h2>Get in Touch</h2>
-            <p>Published support details will be listed here.</p>
-            {[
-              [Mail, 'Email', 'Not published yet', ''],
-              [Phone, 'Phone', 'Not published yet', ''],
-              [MapPin, 'Office Address', 'Farm2Home LK', 'Office address not published yet'],
-              [
-                Leaf,
-                'Our Community',
-                'Support local. Choose fresh.',
-                'Together for a healthier, greener Sri Lanka.',
-              ],
-            ].map(([Icon, title, value, note]) => (
-              <div key={title}>
-                <span>
-                  <Icon size={25} />
+            <div className="contact-details-head">
+              <h2>Get in Touch</h2>
+              <p>Send us a message anytime or use the quick support links below.</p>
+              <span className="contact-response-badge">
+                <Clock size={12} aria-hidden="true" />
+                Usually replies within 24h
+              </span>
+            </div>
+            <div className="contact-info-list">
+              <div className="contact-info-card">
+                <span className="contact-info-icon" aria-hidden="true">
+                  <Mail size={20} />
                 </span>
                 <section>
-                  <h3>{title}</h3>
-                  <strong>{value}</strong>
-                  <p>{note}</p>
+                  <h3>Direct Support</h3>
+                  <strong>Online Contact Form</strong>
+                  <p>
+                    Direct email and phone lines are being finalized. Use the message form for the
+                    fastest reply.
+                  </p>
+                  <a className="text-link" href="#faq">
+                    Browse FAQs
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
                 </section>
               </div>
-            ))}
+              <div className="contact-info-card">
+                <span className="contact-info-icon" aria-hidden="true">
+                  <HelpCircle size={20} />
+                </span>
+                <section>
+                  <h3>Order &amp; Delivery Help</h3>
+                  <strong>Answers before you write</strong>
+                  <p>See how home delivery, farm pickup, and farmer order confirmations work.</p>
+                  <a className="text-link" href="#delivery">
+                    Delivery &amp; pickup guide
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                </section>
+              </div>
+              <div className="contact-info-card">
+                <span className="contact-info-icon" aria-hidden="true">
+                  <MapPin size={20} />
+                </span>
+                <section>
+                  <h3>Sri Lanka Grower Network</h3>
+                  <strong>Farm2Home LK · All 25 districts</strong>
+                  <p>Connect directly with local growers sharing fresh harvests near you.</p>
+                  <Link className="text-link" to="/farmers">
+                    Explore farmers
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </section>
+              </div>
+              <div className="contact-info-card">
+                <span className="contact-info-icon" aria-hidden="true">
+                  <Sprout size={20} />
+                </span>
+                <section>
+                  <h3>Farmer Onboarding</h3>
+                  <strong>Support local. Choose fresh.</strong>
+                  <p>Growing fresh produce? Create a farmer account and list your first harvest.</p>
+                  <Link className="text-link" to="/register">
+                    Become a farmer
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </section>
+              </div>
+            </div>
           </aside>
         </div>
         <div className="contact-bottom">

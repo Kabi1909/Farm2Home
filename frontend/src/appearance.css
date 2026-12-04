@@ -1098,10 +1098,86 @@
   color: var(--ui-text);
 }
 
-:root[data-theme='dark'] .contact-details > div > span {
+:root[data-theme='dark'] .contact-grid .field > span {
+  color: var(--ui-text);
+}
+
+:root[data-theme='dark'] .contact-topic-label {
+  color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .contact-topic-chip {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-text);
+}
+
+:root[data-theme='dark'] .contact-topic-chip:hover {
+  background: #233b2b;
+  border-color: var(--ui-accent);
+  color: #e4f7de;
+}
+
+:root[data-theme='dark'] .contact-topic-chip.active {
+  background: #2e673b;
+  border-color: #7eb87a;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .contact-success-card {
+  background: linear-gradient(135deg, #1b3023, #15241b);
+  border-color: #35583f;
+}
+
+:root[data-theme='dark'] .contact-success-icon {
+  background: #274730;
+  color: #a8df9a;
+}
+
+:root[data-theme='dark'] .contact-success-card h3 {
+  color: #e4f6de;
+}
+
+:root[data-theme='dark'] .contact-success-card p {
+  color: #aec4b2;
+}
+
+:root[data-theme='dark'] .contact-details-head p {
+  color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .contact-response-badge {
+  background: #233c2a;
+  border-color: #3c6245;
+  color: #c5ebb9;
+}
+
+:root[data-theme='dark'] .contact-info-card {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .contact-info-card:hover {
+  border-color: var(--ui-accent);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 26%);
+}
+
+:root[data-theme='dark'] .contact-info-icon {
   background: #233b2a;
-  border-color: #1b2d22;
+  border-color: #385b42;
   color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .contact-info-card h3 {
+  color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .contact-info-card strong {
+  color: var(--ui-text);
+}
+
+:root[data-theme='dark'] .contact-info-card p {
+  color: var(--ui-muted);
 }
 
 :root[data-theme='dark'] .contact-quote {
@@ -1211,6 +1287,8 @@
   .reference-home .step-icon,
   .farm-hero-pill,
   .hw-action-pill,
+  .contact-topic-chip,
+  .contact-info-card,
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }
@@ -1224,7 +1302,8 @@
     .product-view,
     .management-more-btn,
     a.farm-hero-pill,
-    .hw-action-pill
+    .hw-action-pill,
+    .contact-topic-chip
   ):hover,
   :is(
     .btn,
@@ -1239,7 +1318,8 @@
     .filter-chips button,
     .role-picker button,
     a.farm-hero-pill,
-    .hw-action-pill
+    .hw-action-pill,
+    .contact-topic-chip
   ):active,
   .filter-chips button:hover svg,
   :is(.btn, .text-link):hover svg,
