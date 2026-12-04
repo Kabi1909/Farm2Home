@@ -1558,10 +1558,14 @@
   gap: 20px;
 }
 .farmer-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  height: 100%;
   padding: 0;
   border: 1px solid #e1e7e5;
-  border-radius: 7px;
+  border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 2px 5px #24382b09;
   transition:
@@ -1573,66 +1577,139 @@
   box-shadow: 0 9px 25px #34452c14;
 }
 .farmer-cover {
+  width: 100%;
   height: 145px;
   display: block;
+  flex-shrink: 0;
   position: relative;
   overflow: hidden;
   background: #e7efdc;
 }
 .farmer-cover > img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
   transition: transform 0.5s ease;
 }
+.farmer-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e5f1dd, #f3f7eb);
+  color: #214e2c;
+}
+.farmer-cover-initials {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2f6b3b;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.farmer-cover-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #355d3f;
+}
 .farmer-card:hover .farmer-cover > img {
   transform: scale(1.035);
 }
 .farmer-cover > .badge {
   position: absolute;
-  bottom: 6px;
-  left: 7px;
+  bottom: 8px;
+  left: 8px;
   background: #086a38;
   color: white;
-  font-size: 7px;
-  padding: 3px 6px;
+  font-size: 10px;
+  padding: 3px 8px;
 }
 .farmer-card > .farmer-card-body {
-  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: 14px 12px;
 }
 .farmer-card h3 {
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0 0 6px;
 }
 .farmer-card .location {
-  font-size: 9px;
+  font-size: 11px;
   color: #647081;
 }
 .farmer-crops {
   display: flex;
   gap: 5px;
-  margin: 12px 0;
+  margin: 10px 0 8px;
   flex-wrap: wrap;
 }
 .farmer-crops > span {
-  font-size: 8px;
-  padding: 4px 6px;
+  font-size: 10.5px;
+  padding: 3px 7px;
   background: #e4f0eb;
   color: #305a4e;
-  border-radius: 3px;
+  border-radius: 999px;
+}
+.farmer-fulfillment {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+.farmer-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: #485b4e;
+  background: #f3f7f1;
+  border: 1px solid #e1e9de;
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.farmer-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.farmer-new-grower {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2f6b3b;
+  background: #edf5ea;
+  border-radius: 999px;
+  padding: 2px 8px;
 }
 .farmer-card .between {
-  margin: 0 0 13px;
-  font-size: 9px;
+  margin: 0 0 10px;
+  font-size: 11px;
 }
 .farmer-card .rating {
-  font-size: 10px;
+  font-size: 11.5px;
 }
 .farmer-card .btn {
-  padding: 8px;
-  font-size: 9px;
-  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  border-radius: 6px;
 }
 .farmer-community-stats {
   display: flex;
@@ -2142,27 +2219,27 @@
     font-size: 15px;
   }
   .farmer-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 13px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
   .farmer-card .farmer-cover {
-    height: 125px;
+    height: 140px;
   }
   .farmer-card > .farmer-card-body {
-    padding: 11px 9px;
+    padding: 13px 12px;
   }
   .farmer-card h3 {
-    font-size: 11px;
+    font-size: 13.5px;
   }
   .farmer-card .location {
-    font-size: 8px;
+    font-size: 10.5px;
   }
   .farmer-crops {
     gap: 4px;
   }
   .farmer-crops > span {
-    font-size: 7px;
-    padding: 3px 4px;
+    font-size: 10px;
+    padding: 3px 6px;
   }
   .farm-banner h1 {
     font-size: 36px;
@@ -2588,38 +2665,36 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
   }
-  .farmer-grid .farmer-card:last-child:nth-child(3) {
-    display: block;
-  }
   .farmer-card .farmer-cover {
     height: 130px;
   }
   .farmer-card > .farmer-card-body {
-    padding: 12px 9px;
+    padding: 12px 10px;
   }
   .farmer-card h3 {
-    font-size: 12px;
+    font-size: 12.5px;
   }
   .farmer-card .location {
-    font-size: 8px;
-    gap: 2px;
+    font-size: 10px;
+    gap: 3px;
   }
   .farmer-crops {
     gap: 4px;
-    margin: 10px 0;
-    min-height: 38px;
-    align-content: flex-start;
+    margin: 8px 0;
   }
   .farmer-crops > span {
-    font-size: 7px;
-    padding: 3px 4px;
+    font-size: 9.5px;
+    padding: 3px 6px;
+  }
+  .farmer-meta-chip {
+    font-size: 9.5px;
   }
   .farmer-card .between {
-    font-size: 8px;
-    margin-bottom: 11px;
+    font-size: 10px;
+    margin-bottom: 10px;
   }
   .farmer-card .btn {
-    font-size: 9px;
+    font-size: 10.5px;
   }
   .reference-cta {
     padding: 25px 20px;

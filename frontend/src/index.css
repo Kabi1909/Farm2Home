@@ -3537,9 +3537,6 @@ dialog > .actions {
   .farmer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .farmer-grid .farmer-card:last-child:nth-child(3) {
-    display: none;
-  }
   .market-section {
     grid-template-columns: 1fr 1.7fr;
     gap: 25px;
@@ -4056,9 +4053,6 @@ dialog > .actions {
   }
   .farmer-grid {
     grid-template-columns: 1fr;
-  }
-  .farmer-grid .farmer-card:last-child:nth-child(3) {
-    display: flex;
   }
   .farmer-card {
     padding: 22px;

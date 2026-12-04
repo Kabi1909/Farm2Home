@@ -573,6 +573,30 @@
   color: #fff;
 }
 
+:root[data-theme='dark'] .farmer-cover-placeholder {
+  background: linear-gradient(135deg, #1f3326, #284231);
+}
+
+:root[data-theme='dark'] .farmer-cover-initials {
+  background: #377d48;
+  color: #f3f9f1;
+}
+
+:root[data-theme='dark'] .farmer-cover-emblem {
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .farmer-meta-chip {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+  color: var(--ui-muted);
+}
+
+:root[data-theme='dark'] .farmer-new-grower {
+  background: #294a32;
+  color: #c3edb7;
+}
+
 :root[data-theme='dark'] .bulk-note {
   background: rgba(161, 216, 149, 0.1);
   border-color: rgba(161, 216, 149, 0.28);
