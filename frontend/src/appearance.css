@@ -317,6 +317,11 @@
   color: var(--ui-accent);
 }
 
+:root[data-theme='dark'] .text-link:hover:not(:disabled) {
+  background: var(--ui-raised);
+  color: #dff5d7;
+}
+
 :root[data-theme='dark'] :is(input, select, textarea):not(:where(.cinematic-hero *)) {
   background: #142018;
   color: var(--ui-text);
@@ -864,6 +869,8 @@
   .view-buttons button,
   .product-view,
   .management-more-btn,
+  .text-link,
+  :is(.btn, .text-link) svg,
   .category-card,
   .category-photo > img,
   .category-arrow,
@@ -894,8 +901,10 @@
     .pagination button,
     .view-buttons button,
     .product-view,
-    .management-more-btn
+    .management-more-btn,
+    .text-link
   ):active,
+  :is(.btn, .text-link):hover svg,
   .category-card:hover,
   .category-card:hover .category-photo > img,
   .category-card:hover .category-arrow,

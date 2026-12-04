@@ -221,15 +221,37 @@ textarea:focus-visible {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
   color: var(--green);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 12.5px;
   background: transparent;
   border: 0;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.16s ease;
 }
-.text-link:hover {
-  color: #172f1a;
+.text-link:hover:not(:disabled) {
+  background: #edf5ea;
+  color: #143f26;
+}
+.text-link:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+:is(.btn, .text-link) svg {
+  transition: transform 0.18s ease;
+}
+:is(.btn, .text-link):hover:not(:disabled) svg.lucide-arrow-right {
+  transform: translateX(3px);
+}
+:is(.btn, .text-link):hover:not(:disabled) svg.lucide-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+:is(.btn, .text-link):hover:not(:disabled) svg.lucide-arrow-left {
+  transform: translateX(-3px);
 }
 .center {
   justify-content: center;
