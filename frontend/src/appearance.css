@@ -1182,13 +1182,17 @@
 
 :root[data-theme='dark'] .contact-quote {
   background:
-    linear-gradient(115deg, rgba(16, 30, 22, 0.9), rgba(22, 42, 30, 0.72)),
-    url('/images/farm-hero.png') 15% center / cover;
-  border: 1px solid var(--ui-line);
-  color: #edf5ea;
+    linear-gradient(
+      145deg,
+      rgb(10 28 18 / 92%) 0%,
+      rgb(16 42 27 / 80%) 55%,
+      rgb(10 24 16 / 90%) 100%
+    ),
+    url('/images/farm-hero.png') 20% center / cover;
+  border-color: var(--ui-line);
 }
 
-:root[data-theme='dark'] .contact-quote > span {
+:root[data-theme='dark'] .contact-quote-mark {
   color: var(--ui-accent);
 }
 
@@ -1196,20 +1200,46 @@
   color: #f2f8ef;
 }
 
-:root[data-theme='dark'] .contact-quote > svg {
-  color: rgba(161, 216, 149, 0.55);
+:root[data-theme='dark'] .contact-quote-leaf {
+  color: rgb(161 216 149 / 18%);
+}
+
+:root[data-theme='dark'] .faq details {
+  background: var(--ui-raised);
+  border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .faq details:hover {
+  background: #1d2f24;
+  border-color: #466a4e;
+}
+
+:root[data-theme='dark'] .faq details[open] {
+  background: #17271d;
+  border-color: var(--ui-accent);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 26%);
 }
 
 :root[data-theme='dark'] .faq summary {
   color: var(--ui-text);
-  border-bottom-color: var(--ui-line);
 }
 
-:root[data-theme='dark'] .faq summary:hover {
+:root[data-theme='dark'] .faq details:hover summary {
+  color: #e4f7de;
+}
+
+:root[data-theme='dark'] .faq-chevron {
+  background: #233b2a;
   color: var(--ui-accent);
 }
 
-:root[data-theme='dark'] .faq details > p {
+:root[data-theme='dark'] .faq details[open] .faq-chevron {
+  background: #2e673b;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .faq-answer p {
+  border-top-color: var(--ui-line);
   color: var(--ui-muted);
 }
 
@@ -1289,6 +1319,8 @@
   .hw-action-pill,
   .contact-topic-chip,
   .contact-info-card,
+  .faq details,
+  .faq-chevron,
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }

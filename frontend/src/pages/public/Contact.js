@@ -10,6 +10,7 @@ import {
   Sprout,
   ArrowRight,
   HelpCircle,
+  ChevronDown,
 } from 'lucide-react';
 import FarmBanner from '../../components/common/FarmBanner';
 import FarmMap from '../../components/map/FarmMap';
@@ -21,6 +22,34 @@ const QUICK_TOPICS = [
   { label: 'Become a farmer', value: 'Farmer registration' },
   { label: 'Delivery & pickup', value: 'Delivery & pickup' },
   { label: 'Product question', value: 'Product question' },
+];
+const FAQS = [
+  {
+    id: 'delivery',
+    question: 'How does delivery work?',
+    answer:
+      'Choose home delivery or farm pickup where offered. Delivery charges are shown at checkout. Each farmer confirms their own order.',
+  },
+  {
+    question: 'What payment methods are supported?',
+    answer:
+      'Orders support Cash on Delivery for home deliveries and Pay on Pickup when collecting directly from the farm. Your payment method and total are shown clearly at checkout and on your order receipt.',
+  },
+  {
+    question: 'How do I coordinate farm pickup?',
+    answer:
+      'Select Farm pickup at checkout where offered. Once the farmer confirms your order, pickup instructions and timing guidance appear on your order details page.',
+  },
+  {
+    question: 'How do I become a farmer?',
+    answer:
+      'Register with the Farmer role, complete your farm profile and publish your first harvest.',
+  },
+  {
+    question: 'Is an AI price suggestion required?',
+    answer:
+      'No. Farmers can always enter their own selling price and continue if the advisor is unavailable.',
+  },
 ];
 export default function Contact() {
   const { notify } = useUI();
@@ -254,42 +283,47 @@ export default function Contact() {
             />
           </section>
           <div className="contact-quote">
-            <span>“</span>
-            <h2>
-              Together
-              <br />
-              for a healthier,
-              <br />
-              greener
-              <br />
-              Sri Lanka.
-            </h2>
-            <Leaf size={65} />
+            <div className="contact-quote-body">
+              <span className="contact-quote-mark" aria-hidden="true">
+                “
+              </span>
+              <h2>
+                Together
+                <br />
+                for a healthier,
+                <br />
+                greener
+                <br />
+                Sri Lanka.
+              </h2>
+              <Link className="btn light contact-quote-cta" to="/farmers">
+                Meet our farmers
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <Leaf className="contact-quote-leaf" size={96} strokeWidth={1.3} aria-hidden="true" />
           </div>
         </div>
         <section className="panel faq" id="faq">
-          <h2>A little help, when you need it</h2>
-          <details id="delivery">
-            <summary>How does delivery work?</summary>
-            <p>
-              Choose home delivery or farm pickup where offered. Delivery charges are shown at
-              checkout. Each farmer confirms their own order.
-            </p>
-          </details>
-          <details>
-            <summary>How do I become a farmer?</summary>
-            <p>
-              Register with the Farmer role, complete your farm profile and publish your first
-              harvest.
-            </p>
-          </details>
-          <details>
-            <summary>Is an AI price suggestion required?</summary>
-            <p>
-              No. Farmers can always enter their own selling price and continue if the advisor is
-              unavailable.
-            </p>
-          </details>
+          <div className="faq-head">
+            <h2>A little help, when you need it</h2>
+            <p>Quick answers on orders, delivery, payments, and selling on Farm2Home LK.</p>
+          </div>
+          <div className="faq-list">
+            {FAQS.map((item) => (
+              <details key={item.question} id={item.id}>
+                <summary>
+                  <span>{item.question}</span>
+                  <span className="faq-chevron" aria-hidden="true">
+                    <ChevronDown size={17} />
+                  </span>
+                </summary>
+                <div className="faq-answer">
+                  <p>{item.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
         </section>
       </div>
     </main>
