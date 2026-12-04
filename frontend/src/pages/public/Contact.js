@@ -36,7 +36,7 @@ export default function Contact() {
   }
 
   return (
-    <main>
+    <main className="contact-page">
       <FarmBanner
         title="Contact Us"
         subtitle="We’d love to hear from you!"
@@ -128,7 +128,13 @@ export default function Contact() {
           <section className="panel">
             <h2>Our Location</h2>
             <p>A map will be available when our office location is published.</p>
-            <FarmMap name="Farm2Home LK" />
+            <FarmMap
+              name="Farm2Home LK"
+              fallbackTitle="Islandwide Network · Sri Lanka"
+              fallbackDescription="Connecting growers across all 25 Sri Lankan districts directly with local households. Office coordinates will appear here once published."
+              actionTo="/farmers"
+              actionLabel="Explore regional farmers"
+            />
           </section>
           <div className="contact-quote">
             <span>“</span>
