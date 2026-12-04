@@ -19,6 +19,19 @@ import {
 import { districts } from '../../data/catalog';
 import { Select } from '../common/UI';
 import { money } from '../../utils/helpers';
+import { BarChart3, TrendingUp, PieChart as PieChartIcon, LineChart } from 'lucide-react';
+const CATEGORY_COLORS = ['#2f6b3b', '#d99a2b', '#c65d32', '#9bb888', '#214e2c'];
+function ChartEmptyState({ Icon = BarChart3, title, description }) {
+  return (
+    <div className="chart-empty">
+      <span className="chart-empty-icon" aria-hidden="true">
+        <Icon size={22} />
+      </span>
+      <strong>{title}</strong>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
 export function RevenueChart({ orders, kind = 'revenue' }) {
   const months = [...new Set(orders.map((order) => order.date.slice(0, 7)))].sort().slice(-12);
   const data = months.map((month) => {
@@ -35,7 +48,19 @@ export function RevenueChart({ orders, kind = 'revenue' }) {
           : matching.reduce((sum, order) => sum + order.subtotal, 0),
     };
   });
-  if (!data.length) return <p>No order history yet.</p>;
+  if (!data.length) {
+    return (
+      <ChartEmptyState
+        Icon={TrendingUp}
+        title={kind === 'orders' ? 'No order volume yet' : 'No revenue history yet'}
+        description={
+          kind === 'orders'
+            ? 'Active and completed orders will plot here month by month.'
+            : 'Completed orders will build your monthly earnings trend here.'
+        }
+      />
+    );
+  }
   return (
     <div className="chart">
       <ResponsiveContainer width="100%" height="100%">
@@ -127,9 +152,16 @@ export function PriceTrendChart() {
   }, [product, unit, district, period]);
   return (
     <section className="panel">
-      <div className="between">
-        <h2>Price trends</h2>
-        <span className="badge green">Listing history</span>
+      <div className="chart-panel-head">
+        <div>
+          <h2>Price trends</h2>
+          <p>Compare historical listing prices across districts</p>
+        </div>
+        <span className="chart-summary-badge">
+          {data.length > 0
+            ? `Latest ${money(data[data.length - 1].price)}/${unit}`
+            : 'Listing history'}
+        </span>
       </div>
       <div className="chart-controls">
         <Select
@@ -158,23 +190,39 @@ export function PriceTrendChart() {
           onChange={(e) => setPeriod(e.target.value)}
         />
       </div>
-      <p>
-        {product} price · {district} · last {period} days
-      </p>
+      {product && (
+        <p className="chart-caption">
+          {product} price · {district} · last {period} days
+        </p>
+      )}
       {loading && <p role="status">Loading price history…</p>}
       {error && <p role="alert">{error}</p>}
-      {!loading && !error && !data.length && <p>No recorded price history for this selection.</p>}
-      <div className="chart">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="day" fontSize={10} />
-            <YAxis fontSize={11} domain={['auto', 'auto']} />
-            <Tooltip formatter={(v) => money(v) + '/' + unit} />
-            <Area type="monotone" dataKey="price" stroke="#2f6b3b" fill="#dde9d8" strokeWidth={2} />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      {!loading && !error && !data.length && (
+        <ChartEmptyState
+          Icon={LineChart}
+          title="No recorded price history"
+          description="Try another produce item, district, or time range to view trends."
+        />
+      )}
+      {data.length > 0 && (
+        <div className="chart">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="day" fontSize={10} />
+              <YAxis fontSize={11} domain={['auto', 'auto']} />
+              <Tooltip formatter={(v) => money(v) + '/' + unit} />
+              <Area
+                type="monotone"
+                dataKey="price"
+                stroke="#2f6b3b"
+                fill="#dde9d8"
+                strokeWidth={2}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      )}
       <small className="muted">
         Recorded marketplace listing prices; not official market quotations.
       </small>
@@ -194,6 +242,15 @@ export function ProductSalesChart({ orders }) {
     .map(([name, value]) => ({ name, value }))
     .sort((a, b) => b.value - a.value)
     .slice(0, 5);
+  if (!data.length) {
+    return (
+      <ChartEmptyState
+        Icon={BarChart3}
+        title="No product sales yet"
+        description="Your top-selling harvests will appear here once orders are completed."
+      />
+    );
+  }
   return (
     <div className="chart">
       <ResponsiveContainer width="100%" height="100%">
@@ -219,39 +276,50 @@ export function CategoryChart({ products, orders }) {
       }),
     );
   const data = Object.entries(totals).map(([name, value]) => ({ name, value }));
+  const totalRevenue = data.reduce((sum, d) => sum + d.value, 0);
   return data.length ? (
     <>
-      <div className="chart">
+      <div className="chart chart-donut">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               dataKey="value"
               nameKey="name"
-              innerRadius={60}
-              outerRadius={95}
+              innerRadius={64}
+              outerRadius={96}
               paddingAngle={4}
             >
               {data.map((d, i) => (
-                <Cell
-                  key={d.name}
-                  fill={['#2f6b3b', '#d99a2b', '#c65d32', '#9bb888', '#214e2c'][i % 5]}
-                />
+                <Cell key={d.name} fill={CATEGORY_COLORS[i % CATEGORY_COLORS.length]} />
               ))}
             </Pie>
             <Tooltip formatter={money} />
           </PieChart>
         </ResponsiveContainer>
+        <div className="donut-center" aria-hidden="true">
+          <small>Total</small>
+          <strong>{money(totalRevenue)}</strong>
+        </div>
       </div>
-      <div className="detail-tags">
-        {data.map((d) => (
+      <div className="detail-tags chart-legend">
+        {data.map((d, i) => (
           <span key={d.name}>
+            <i
+              className="legend-dot"
+              style={{ backgroundColor: CATEGORY_COLORS[i % CATEGORY_COLORS.length] }}
+              aria-hidden="true"
+            />
             {d.name}: {money(d.value)}
           </span>
         ))}
       </div>
     </>
   ) : (
-    <p>No sales data yet.</p>
+    <ChartEmptyState
+      Icon={PieChartIcon}
+      title="No category breakdown yet"
+      description="Completed sales will split across produce categories here."
+    />
   );
 }

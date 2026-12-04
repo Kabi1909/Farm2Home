@@ -16,6 +16,8 @@ import {
   CheckCircle2,
   Truck,
   Clock,
+  ArrowRight,
+  MessageSquareHeart,
 } from 'lucide-react';
 import { useAuth, useMarket, useCart, useWishlist } from '../context/AppContext';
 import { PageHeading, SectionHeading, EmptyState, StockBadge, Img } from '../components/common/UI';
@@ -98,6 +100,23 @@ export default function Dashboard() {
     (farmerReviews.length
       ? farmerReviews.reduce((s, r) => s + r.rating, 0) / farmerReviews.length
       : 0);
+  const monthlyTotals = completed.reduce((acc, o) => {
+    const m = o.date?.slice(0, 7);
+    if (m) acc[m] = (acc[m] || 0) + o.subtotal;
+    return acc;
+  }, {});
+  const peakMonth = Object.entries(monthlyTotals).sort((a, b) => b[1] - a[1])[0] || null;
+  const totalUnitsSold = completed.reduce(
+    (sum, o) => sum + o.items.reduce((s, i) => s + i.quantity, 0),
+    0,
+  );
+  const categoryCount = new Set(
+    completed.flatMap((o) =>
+      o.items.map(
+        (i) => i.category || products.find((p) => p.id === i.productId)?.category || 'Other',
+      ),
+    ),
+  ).size;
   const firstName = (user.name || 'Farmer').trim().split(/\s+/)[0];
   const initials = (user.name || 'F')
     .trim()
@@ -428,33 +447,93 @@ export default function Dashboard() {
           <SectionHeading title="Farm analytics" to="/farmer/analytics" label="Full analytics" />
           <div className="chart-grid">
             <section className="panel">
-              <h2>Monthly revenue</h2>
-              <p>Completed orders · excluding delivery</p>
+              <div className="chart-panel-head">
+                <div>
+                  <h2>Monthly revenue</h2>
+                  <p>Completed orders · excluding delivery</p>
+                </div>
+                {peakMonth && <span className="chart-summary-badge">Peak {peakMonth[0]}</span>}
+              </div>
               <RevenueChart orders={completed} />
             </section>
             <section className="panel">
-              <h2>Sales by category</h2>
+              <div className="chart-panel-head">
+                <div>
+                  <h2>Sales by category</h2>
+                  <p>Completed revenue share across produce</p>
+                </div>
+                {categoryCount > 0 && (
+                  <span className="chart-summary-badge">
+                    {categoryCount} {categoryCount === 1 ? 'category' : 'categories'}
+                  </span>
+                )}
+              </div>
               <CategoryChart products={products} orders={completed} />
             </section>
           </div>
           <section className="panel analytics-wide-panel">
-            <h2>Best-selling products</h2>
+            <div className="chart-panel-head">
+              <div>
+                <h2>Best-selling products</h2>
+                <p>Top 5 harvests by units ordered</p>
+              </div>
+              {totalUnitsSold > 0 && (
+                <span className="chart-summary-badge">{totalUnitsSold} units sold</span>
+              )}
+            </div>
             <ProductSalesChart orders={completed} />
           </section>
           <PriceTrendChart />
-          <SectionHeading title="Recent reviews" to="/farmer/reviews" />
-          <div className="review-grid">
-            {reviews
-              .filter((r) => r.farmerId === user.id)
-              .slice(0, 3)
-              .map((r) => (
+          <div className="reviews-section-head">
+            <div className="reviews-section-title">
+              <h2>Recent reviews</h2>
+              {ratingValue > 0 ? (
+                <span className="reviews-rating-summary">
+                  <Star size={13} fill="currentColor" aria-hidden="true" />
+                  <strong>{ratingValue.toFixed(1)}</strong>
+                  <span>
+                    · {farmerReviews.length} {farmerReviews.length === 1 ? 'review' : 'reviews'}
+                  </span>
+                </span>
+              ) : (
+                <span className="reviews-rating-summary muted">
+                  <Star size={13} aria-hidden="true" />
+                  No ratings yet
+                </span>
+              )}
+            </div>
+            <Link className="text-link" to="/farmer/reviews">
+              View all
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {farmerReviews.length ? (
+            <div className="review-grid">
+              {farmerReviews.slice(0, 3).map((r) => (
                 <ReviewCard
                   key={r.id}
                   review={r}
                   productName={products.find((p) => p.id === r.productId)?.name}
                 />
               ))}
-          </div>
+            </div>
+          ) : (
+            <div className="reviews-empty-card">
+              <span className="reviews-empty-icon" aria-hidden="true">
+                <MessageSquareHeart size={22} />
+              </span>
+              <div>
+                <strong>Your first customer review is on the way.</strong>
+                <p>
+                  Once buyers complete an order and share feedback on your harvests, their ratings
+                  and comments will appear here.
+                </p>
+              </div>
+              <Link className="btn secondary small" to="/farmer/orders">
+                View orders
+              </Link>
+            </div>
+          )}
         </>
       ) : (
         <>
@@ -534,6 +613,22 @@ export function Analytics() {
     }),
   );
   const best = Object.entries(totals).sort((a, b) => b[1] - a[1])[0]?.[0] || 'No sales yet';
+  const totalUnitsSold = Object.values(totals).reduce((s, n) => s + n, 0);
+  const peakMonth =
+    Object.entries(
+      completed.reduce((acc, o) => {
+        const m = o.date?.slice(0, 7);
+        if (m) acc[m] = (acc[m] || 0) + o.subtotal;
+        return acc;
+      }, {}),
+    ).sort((a, b) => b[1] - a[1])[0] || null;
+  const categoryCount = new Set(
+    completed.flatMap((o) =>
+      o.items.map(
+        (i) => i.category || products.find((p) => p.id === i.productId)?.category || 'Other',
+      ),
+    ),
+  ).size;
   return (
     <>
       <PageHeading
@@ -545,13 +640,7 @@ export function Analytics() {
         {[
           ['Revenue', money(revenue), TrendingUp, 'green'],
           ['Completed orders', completed.length, ShoppingBag, 'green', '/farmer/orders'],
-          [
-            'Units sold',
-            Object.values(totals).reduce((s, n) => s + n, 0),
-            Package,
-            'amber',
-            '/farmer/products',
-          ],
+          ['Units sold', totalUnitsSold, Package, 'amber', '/farmer/products'],
           [
             'Average order',
             money(completed.length ? revenue / completed.length : 0),
@@ -567,19 +656,49 @@ export function Analytics() {
       </div>
       <div className="chart-grid">
         <section className="panel">
-          <h2>Revenue</h2>
+          <div className="chart-panel-head">
+            <div>
+              <h2>Revenue</h2>
+              <p>Completed orders · excluding delivery</p>
+            </div>
+            {peakMonth && <span className="chart-summary-badge">Peak {peakMonth[0]}</span>}
+          </div>
           <RevenueChart orders={completed} />
         </section>
         <section className="panel">
-          <h2>Orders received</h2>
+          <div className="chart-panel-head">
+            <div>
+              <h2>Orders received</h2>
+              <p>Monthly order volume across statuses</p>
+            </div>
+            {own.length > 0 && <span className="chart-summary-badge">{own.length} total</span>}
+          </div>
           <RevenueChart orders={own} kind="orders" />
         </section>
         <section className="panel">
-          <h2>Product sales</h2>
+          <div className="chart-panel-head">
+            <div>
+              <h2>Product sales</h2>
+              <p>Top 5 harvests by units ordered</p>
+            </div>
+            {totalUnitsSold > 0 && (
+              <span className="chart-summary-badge">{totalUnitsSold} units sold</span>
+            )}
+          </div>
           <ProductSalesChart orders={completed} />
         </section>
         <section className="panel">
-          <h2>Category performance</h2>
+          <div className="chart-panel-head">
+            <div>
+              <h2>Category performance</h2>
+              <p>Completed revenue share across produce</p>
+            </div>
+            {categoryCount > 0 && (
+              <span className="chart-summary-badge">
+                {categoryCount} {categoryCount === 1 ? 'category' : 'categories'}
+              </span>
+            )}
+          </div>
           <CategoryChart products={products} orders={completed} />
         </section>
       </div>

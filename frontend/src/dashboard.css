@@ -862,6 +862,239 @@ a.farm-hero-pill:active {
   margin-bottom: 22px;
 }
 
+.dashboard-shell .chart-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.dashboard-shell .chart-panel-head h2 {
+  margin-bottom: 3px;
+}
+
+.dashboard-shell .chart-panel-head p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-shell .chart-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf4e7;
+  border: 1px solid #cce0c4;
+  color: #245730;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dashboard-shell .chart-caption {
+  margin: 10px 0 12px;
+  font-size: 12px;
+  color: var(--dashboard-muted);
+  text-transform: capitalize;
+}
+
+.dashboard-shell .chart-controls {
+  margin-bottom: 10px;
+}
+
+.dashboard-shell .chart-controls select {
+  font-size: 12.5px;
+  min-height: 40px;
+}
+
+.dashboard-shell .chart-empty {
+  min-height: 210px;
+  padding: 28px 18px;
+  border-radius: 14px;
+  border: 1px dashed #d3dfd0;
+  background: #f8faf5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dashboard-shell .chart-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e8f1e2;
+  color: #2f6b3b;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.dashboard-shell .chart-empty strong {
+  font-size: 14px;
+  color: var(--dashboard-ink);
+}
+
+.dashboard-shell .chart-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dashboard-muted);
+  max-width: 34ch;
+  line-height: 1.55;
+}
+
+.dashboard-shell .chart-donut {
+  position: relative;
+}
+
+.dashboard-shell .donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 12px;
+}
+
+.dashboard-shell .donut-center small {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-shell .donut-center strong {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--dashboard-ink);
+  font-variant-numeric: tabular-nums;
+  max-width: 112px;
+  line-height: 1.25;
+}
+
+.dashboard-shell .chart-legend {
+  margin: 14px 0 0;
+  gap: 8px;
+}
+
+.dashboard-shell .chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #2b4a33;
+  background: #f4f8f0;
+  border: 1px solid #dce6d6;
+  padding: 5px 11px;
+}
+
+.dashboard-shell .legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.dashboard-shell .reviews-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 28px 0 18px;
+}
+
+.dashboard-shell .reviews-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashboard-shell .reviews-section-title h2 {
+  margin: 0;
+  font-size: 23px;
+  color: #214e2c;
+}
+
+.dashboard-shell .reviews-rating-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fcf3df;
+  border: 1px solid #e7cd95;
+  color: #8c5a12;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-shell .reviews-rating-summary strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.dashboard-shell .reviews-rating-summary.muted {
+  background: #f1f5ee;
+  border-color: #dce5d9;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-shell .reviews-empty-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid #e6d7b8;
+  background: linear-gradient(125deg, #fdf8ec, #fafbf5);
+  box-shadow: var(--dashboard-shadow);
+}
+
+.dashboard-shell .reviews-empty-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  background: #f6e7c5;
+  color: #8f5c14;
+  display: grid;
+  place-items: center;
+}
+
+.dashboard-shell .reviews-empty-card > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-shell .reviews-empty-card strong {
+  display: block;
+  font-size: 14.5px;
+  color: #2a472f;
+  margin-bottom: 3px;
+}
+
+.dashboard-shell .reviews-empty-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--dashboard-muted);
+}
+
 .dashboard-shell .notice {
   border-radius: 14px;
 }
@@ -1185,6 +1418,15 @@ a.farm-hero-pill:active {
   .dashboard-shell .section-heading {
     gap: 12px;
     flex-wrap: wrap;
+  }
+  .dashboard-shell .reviews-empty-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 16px;
+  }
+  .dashboard-shell .reviews-empty-card .btn {
+    width: 100%;
+    justify-content: center;
   }
   .order-card-badges {
     justify-content: flex-start;
