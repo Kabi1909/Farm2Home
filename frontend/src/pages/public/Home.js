@@ -12,6 +12,7 @@ import {
   Heart,
   Star,
   Handshake,
+  Calendar,
 } from 'lucide-react';
 import { useMarket } from '../../context/AppContext';
 import { images, categories } from '../../data/catalog';
@@ -56,6 +57,10 @@ export default function Home() {
     (a, b) => (b.popularity || 0) - (a.popularity || 0) || (b.rating || 0) - (a.rating || 0),
   );
   const featured = pickDiverse(ranked.length >= 4 ? ranked : visible, 4);
+  const upcoming = visible
+    .filter((p) => p.availability === 'Upcoming Harvest')
+    .sort((a, b) => (a.availableDate || '9999').localeCompare(b.availableDate || '9999'));
+  const nextHarvest = upcoming[0] || featured[0] || visible[0] || null;
   return (
     <main className="reference-home">
       <HomeHero />
@@ -128,14 +133,63 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="container reference-cta">
-        <div>
+      <section className="container reference-cta cta-harvest">
+        <div className="cta-copy">
+          <span className="cta-eyebrow">
+            <Calendar size={13} aria-hidden="true" />
+            Seasonal Pre-Orders
+            {upcoming.length > 0 && (
+              <b>
+                · {upcoming.length} upcoming {upcoming.length === 1 ? 'harvest' : 'harvests'}
+              </b>
+            )}
+          </span>
           <h2>Fresh Harvest. Straight to Your Home.</h2>
-          <p>Get the first pick of the season. Pre-order from your favourite farms.</p>
+          <p>
+            Get the first pick of the season. Pre-order directly from Sri Lankan farms before
+            harvest day.
+          </p>
           <Link className="btn" to="/products?availability=Upcoming+Harvest">
             Explore Upcoming Harvests <ArrowRight size={16} />
           </Link>
         </div>
+        {nextHarvest ? (
+          <Link className="cta-preview-card" to={'/products/' + nextHarvest.id}>
+            <Img
+              src={nextHarvest.images?.[0] || categoryArt[nextHarvest.category]?.image}
+              alt={nextHarvest.name}
+              className="cta-preview-thumb"
+            />
+            <div className="cta-preview-copy">
+              <span className="cta-preview-tag">
+                {nextHarvest.availability === 'Upcoming Harvest'
+                  ? 'Next seasonal harvest'
+                  : 'Fresh pick spotlight'}
+              </span>
+              <strong>{nextHarvest.name}</strong>
+              <small>
+                {nextHarvest.availability === 'Upcoming Harvest' && nextHarvest.availableDate
+                  ? `Ready ${nextHarvest.availableDate}`
+                  : nextHarvest.district || nextHarvest.category}{' '}
+                · {money(nextHarvest.price)}/{nextHarvest.unit}
+              </small>
+            </div>
+            <span className="cta-preview-arrow" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
+          </Link>
+        ) : (
+          <div className="cta-preview-card static">
+            <span className="cta-preview-icon" aria-hidden="true">
+              <Sprout size={22} />
+            </span>
+            <div className="cta-preview-copy">
+              <span className="cta-preview-tag">Harvest calendar</span>
+              <strong>Fresh seasonal picks</strong>
+              <small>Reserve upcoming harvests straight from growers</small>
+            </div>
+          </div>
+        )}
       </section>
       <section className="container reference-section" id="how-it-works">
         <SectionHeading
@@ -215,12 +269,41 @@ export default function Home() {
           {!reviews.length && <p>Customer reviews will appear after completed orders.</p>}
         </div>
       </section>
-      <section className="container reference-cta">
-        <div>
+      <section className="container reference-cta cta-farmers">
+        <div className="cta-copy">
+          <span className="cta-eyebrow dark">
+            <Sprout size={13} aria-hidden="true" />
+            For Sri Lankan Growers
+          </span>
           <h2>Empowering Local Farmers, Together.</h2>
-          <p>You grow the goodness. We help you share it.</p>
-          <Link className="btn" to="/register?role=farmer">
+          <p>
+            You grow the goodness. We connect your harvests directly with local households across
+            the island.
+          </p>
+          <div className="cta-trust-pills">
+            {farmers.length > 0 && (
+              <span>
+                <Sprout size={13} aria-hidden="true" />
+                {farmers.length} active {farmers.length === 1 ? 'farmer' : 'farmers'}
+              </span>
+            )}
+            <span>
+              <MapPin size={13} aria-hidden="true" />
+              All 25 Districts
+            </span>
+            <span>
+              <ShieldCheck size={13} aria-hidden="true" />
+              0% listing fees
+            </span>
+          </div>
+        </div>
+        <div className="cta-actions">
+          <Link className="btn light" to="/register?role=farmer">
             Sell Your Harvest <ArrowRight size={16} />
+          </Link>
+          <Link className="cta-ghost-link" to="/about">
+            Learn how it works
+            <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
       </section>

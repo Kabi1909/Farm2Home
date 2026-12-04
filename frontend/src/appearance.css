@@ -1048,6 +1048,73 @@
   color: #c7d9c6;
 }
 
+:root[data-theme='dark'] .reference-cta.cta-harvest {
+  background:
+    linear-gradient(
+      110deg,
+      rgb(16 30 22 / 94%) 0%,
+      rgb(22 44 31 / 86%) 55%,
+      rgb(20 40 28 / 58%) 100%
+    ),
+    url('/images/farm-hero.png') center 30% / cover;
+  border-color: var(--ui-line);
+}
+
+:root[data-theme='dark'] .cta-harvest .cta-eyebrow {
+  background: rgb(161 216 149 / 14%);
+  border-color: rgb(161 216 149 / 30%);
+  color: #c4ebb8;
+}
+
+:root[data-theme='dark'] .cta-preview-card {
+  background: rgb(16 28 21 / 86%);
+  border-color: rgb(161 216 149 / 24%);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 32%);
+}
+
+:root[data-theme='dark'] a.cta-preview-card:hover {
+  border-color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .cta-preview-icon {
+  background: #233c2a;
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .cta-preview-tag {
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] .cta-preview-copy strong {
+  color: #f0f7ee;
+}
+
+:root[data-theme='dark'] .cta-preview-copy small {
+  color: #b4c8b6;
+}
+
+:root[data-theme='dark'] .cta-preview-arrow {
+  background: #233c2a;
+  color: var(--ui-accent);
+}
+
+:root[data-theme='dark'] a.cta-preview-card:hover .cta-preview-arrow {
+  background: #34683f;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .reference-cta.cta-farmers {
+  background:
+    linear-gradient(
+      125deg,
+      rgb(12 34 22 / 96%) 0%,
+      rgb(22 60 37 / 88%) 58%,
+      rgb(12 32 20 / 82%) 100%
+    ),
+    url('/images/cinematic-farm.png') center / cover;
+  border-color: #34573e;
+}
+
 :root[data-theme='dark'] .category-cta {
   background:
     linear-gradient(
@@ -1321,6 +1388,9 @@
   .contact-info-card,
   .faq details,
   .faq-chevron,
+  .cta-preview-card,
+  .cta-preview-arrow,
+  .cta-ghost-link,
   :root[data-theme='dark'] :is(.product-card, .category-card, .farmer-card, .reference-prices > a) {
     transition: none;
   }
@@ -1355,6 +1425,8 @@
   ):active,
   .filter-chips button:hover svg,
   :is(.btn, .text-link):hover svg,
+  a.cta-preview-card:hover,
+  a.cta-preview-card:hover .cta-preview-arrow,
   .category-card:hover,
   .category-card:hover .category-photo > img,
   .category-card:hover .category-arrow,
